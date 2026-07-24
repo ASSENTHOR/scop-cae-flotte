@@ -11,17 +11,11 @@
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Le code JSX ci-dessous est compilé au runtime avec le JSX classique (React.createElement).
-       On force le runtime « classic » car @babel/standalone utilise par défaut le runtime
-       « automatic » qui génère des `import` incompatibles avec un script classique. -->
-
   <script>
-    tailwind.config = {
-      theme: { extend: { colors: {
-        brand: { DEFAULT:'#0f172a', 600:'#1e293b', 500:'#334155' },
-        accent: { DEFAULT:'#f59e0b', 600:'#d97706' }
-      }}}
-    };
+    tailwind.config = { theme: { extend: { colors: {
+      brand: { DEFAULT:'#0f172a', 600:'#1e293b', 500:'#334155' },
+      accent: { DEFAULT:'#f59e0b', 600:'#d97706' }
+    }}}};
   </script>
   <style>
     html,body,#root{height:100%}
@@ -34,93 +28,45 @@
 <body>
 <div id="root"></div>
 
+<!-- Données réelles importées de PIANA (getpiana.com) le 24/07/2026 -->
+<script id="piana-data" type="application/json">{"vehicles": [{"marque": "OPEL", "modele": "COMBO", "immat": "HD-877-HS", "carburant": "diesel", "conducteur": "Gilberto Dos Santos Martins", "carte": "6780", "statut": "disponible"}, {"marque": "DS", "modele": "DS7", "immat": "GT-025-FF", "carburant": "essence", "conducteur": "Jerome Camoin", "carte": "5249", "statut": "disponible"}, {"marque": "CITROEN", "modele": "JUMPY", "immat": "FQ-419-LS", "carburant": "diesel", "conducteur": "Taoufik Ayad", "carte": "6514", "statut": "disponible"}, {"marque": "CITROEN", "modele": "C3", "immat": "FS-357-RT", "carburant": "diesel", "conducteur": null, "carte": null, "statut": "disponible"}, {"marque": "PEUGEOT", "modele": "3008", "immat": "FT-288-RS", "carburant": "diesel", "conducteur": "Victor Julian", "carte": "1173", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "GD-336-LG", "carburant": "diesel", "conducteur": "Joe-Augusto Rodrigues", "carte": "1398", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "FR-242-KQ", "carburant": "diesel", "conducteur": "Serge Oke", "carte": "8233", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "GD-200-LG", "carburant": "diesel", "conducteur": "Joris Severan", "carte": "5391", "statut": "disponible"}, {"marque": "OPEL", "modele": "COMBO", "immat": "HD-707-HS", "carburant": "diesel", "conducteur": "Mohamed Abdallah", "carte": "8670", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "FS-679-CY", "carburant": "diesel", "conducteur": "Frederic Feraud", "carte": "0717", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "GD-365-LG", "carburant": "diesel", "conducteur": "Si Tayeb Sid Ali", "carte": "7860", "statut": "disponible"}, {"marque": "CITROEN", "modele": "JUMPY", "immat": "GL-932-GJ", "carburant": "diesel", "conducteur": "Grégory Henry", "carte": "3918", "statut": "disponible"}, {"marque": "CITROEN", "modele": "JUMPY", "immat": "GJ-556-SR", "carburant": "diesel", "conducteur": "Yannick Benlabbas", "carte": "6747", "statut": "disponible"}, {"marque": "OPEL", "modele": "COMBO", "immat": "HD-974-HS", "carburant": "diesel", "conducteur": "Afonso Gomes Armando Sérgio", "carte": "0212", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "GJ-486-ZJ", "carburant": "diesel", "conducteur": "Bruno Nallamoutou", "carte": "3070", "statut": "disponible"}, {"marque": "OPEL", "modele": "COMBO", "immat": "HD-837-HS", "carburant": "diesel", "conducteur": "Daouda Sagna", "carte": "3575", "statut": "disponible"}, {"marque": "CITROEN", "modele": "JUMPY", "immat": "FT-382-XF", "carburant": "diesel", "conducteur": "Stéphane Furlanetto", "carte": null, "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "GD-873-LP", "carburant": "diesel", "conducteur": "Anthony Durso", "carte": "2270", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "GD-856-LP", "carburant": "diesel", "conducteur": "Raphaël Thévenet", "carte": "8064", "statut": "disponible"}, {"marque": "PEUGEOT", "modele": "2008", "immat": "GE-213-AG", "carburant": "diesel", "conducteur": "Marjorie Gregoire", "carte": "8275", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "GD-883-LP", "carburant": "diesel", "conducteur": "Khaled Benabdelouahed", "carte": "7259", "statut": "disponible"}, {"marque": "SKODA", "modele": "FABIA", "immat": "HG-460-JD", "carburant": "essence", "conducteur": "Clement Euvrard", "carte": "4162", "statut": "disponible"}, {"marque": "SKODA", "modele": "FABIA", "immat": "HG-463-JD", "carburant": "essence", "conducteur": "Gregoire Copie", "carte": "5963", "statut": "disponible"}, {"marque": "SKODA", "modele": "FABIA", "immat": "HG-910-RY", "carburant": "essence", "conducteur": "Jean-Baptiste Camoin", "carte": "2695", "statut": "disponible"}, {"marque": "CITROEN", "modele": "C3", "immat": "FT-026-QT", "carburant": "diesel", "conducteur": "Moubarek Belkermi", "carte": "4250", "statut": "disponible"}, {"marque": "PEUGEOT", "modele": "208", "immat": "HH-075-YE", "carburant": "essence", "conducteur": "Frederic Banette", "carte": "9628", "statut": "disponible"}, {"marque": "RENAULT", "modele": "KANGOO", "immat": "ES-336-ZN", "carburant": "diesel", "conducteur": "Frederic S", "carte": "3345", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "HF-311-WJ", "carburant": "diesel", "conducteur": "Benjamin Libourel", "carte": "7046", "statut": "disponible"}, {"marque": "RENAULT", "modele": "KANGOO", "immat": "HD-407-NR", "carburant": "diesel", "conducteur": "Lyes Belkacem", "carte": "9669", "statut": "disponible"}, {"marque": "CITROEN", "modele": "BERLINGO", "immat": "HF-777-EN", "carburant": "diesel", "conducteur": "Philippe Pierrat", "carte": "4789", "statut": "disponible"}], "fuel": [{"date": "2026-07-24", "station": "Carrefour", "carte": "5963", "immat": "HG-463-JD", "montant": 95.42, "type": "carburant"}, {"date": "2026-07-24", "station": "Total Energies", "carte": "7860", "immat": "GD-365-LG", "montant": 66.06, "type": "carburant"}, {"date": "2026-07-24", "station": "Avia", "carte": "5249", "immat": "GT-025-FF", "montant": 74.81, "type": "carburant"}, {"date": "2026-07-24", "station": "Total Access", "carte": "8670", "immat": "HD-707-HS", "montant": 107.85, "type": "carburant"}, {"date": "2026-07-24", "station": "Intermarché", "carte": "2695", "immat": "HG-910-RY", "montant": 104.45, "type": "carburant"}, {"date": "2026-07-24", "station": "Total Access", "carte": "2695", "immat": null, "montant": 100.0, "type": "carburant"}, {"date": "2026-07-24", "station": "Rapha", "carte": "6780", "immat": "HD-877-HS", "montant": 103.35, "type": "carburant"}, {"date": "2026-07-24", "station": "Avia", "carte": "5963", "immat": "HG-463-JD", "montant": 43.8, "type": "carburant"}, {"date": "2026-07-23", "station": "Avia", "carte": "8275", "immat": "GE-213-AG", "montant": 78.67, "type": "carburant"}, {"date": "2026-07-23", "station": "Carburant Loti", "carte": "9669", "immat": "HD-407-NR", "montant": 96.42, "type": "carburant"}, {"date": "2026-07-23", "station": "Avia", "carte": "5249", "immat": "GT-025-FF", "montant": 75.86, "type": "carburant"}, {"date": "2026-07-23", "station": "Avia", "carte": "3575", "immat": "HD-837-HS", "montant": 91.94, "type": "carburant"}, {"date": "2026-07-23", "station": "Carrefour", "carte": "3575", "immat": null, "montant": 100.0, "type": "carburant"}, {"date": "2026-07-23", "station": "Carrefour", "carte": "3575", "immat": null, "montant": 100.0, "type": "carburant"}, {"date": "2026-07-22", "station": "Carrefour", "carte": "8233", "immat": "FR-242-KQ", "montant": 94.64, "type": "carburant"}, {"date": "2026-07-22", "station": "Total Access", "carte": "2270", "immat": "GD-873-LP", "montant": 107.06, "type": "carburant"}, {"date": "2026-07-22", "station": "Intermarché", "carte": "4789", "immat": "HF-777-EN", "montant": 84.94, "type": "carburant"}, {"date": "2026-07-21", "station": "Total Access", "carte": "8670", "immat": "HD-707-HS", "montant": 10.44, "type": "carburant"}, {"date": "2026-07-21", "station": "Total Access", "carte": "4162", "immat": "HG-460-JD", "montant": 94.96, "type": "carburant"}, {"date": "2026-07-21", "station": "Total Access", "carte": "5391", "immat": "GD-200-LG", "montant": 106.0, "type": "carburant"}, {"date": "2026-07-20", "station": "Total Access", "carte": "8670", "immat": "HD-707-HS", "montant": 100.39, "type": "carburant"}, {"date": "2026-07-20", "station": "Avia", "carte": "3575", "immat": "HD-837-HS", "montant": 101.45, "type": "carburant"}, {"date": "2026-07-20", "station": "Avia", "carte": "3575", "immat": null, "montant": 90.0, "type": "carburant"}, {"date": "2026-07-20", "station": "Avia", "carte": "3575", "immat": null, "montant": 90.0, "type": "carburant"}, {"date": "2026-07-20", "station": "Avia", "carte": "3575", "immat": "HD-837-HS", "montant": 120.0, "type": "carburant"}, {"date": "2026-07-20", "station": "Carrefour", "carte": "3575", "immat": null, "montant": 100.0, "type": "carburant"}, {"date": "2026-07-20", "station": "Carrefour", "carte": "3575", "immat": null, "montant": 100.0, "type": "carburant"}, {"date": "2026-07-20", "station": "Carrefour", "carte": "3575", "immat": null, "montant": 100.0, "type": "carburant"}, {"date": "2026-07-20", "station": "Carrefour", "carte": "3575", "immat": null, "montant": 100.0, "type": "carburant"}, {"date": "2026-07-18", "station": "Esso Express", "carte": "5249", "immat": "GT-025-FF", "montant": 64.36, "type": "carburant"}, {"date": "2026-07-17", "station": "Eléphant Bleu", "carte": "6780", "immat": "HD-877-HS", "montant": 8.0, "type": "lavage"}, {"date": "2026-07-17", "station": "Carrefour", "carte": "6780", "immat": "HD-877-HS", "montant": 105.01, "type": "carburant"}, {"date": "2026-07-17", "station": "Total Energies", "carte": "7860", "immat": "GD-365-LG", "montant": 93.8, "type": "carburant"}, {"date": "2026-07-17", "station": "Total Access", "carte": "3918", "immat": "GL-932-GJ", "montant": 130.79, "type": "carburant"}, {"date": "2026-07-16", "station": "Intermarché", "carte": "9628", "immat": "HH-075-YE", "montant": 81.44, "type": "carburant"}, {"date": "2026-07-16", "station": "Auchan", "carte": "7046", "immat": "GD-382-LG", "montant": 100.02, "type": "carburant"}, {"date": "2026-07-16", "station": "Total Energies", "carte": "8064", "immat": "GD-856-LP", "montant": 102.38, "type": "carburant"}, {"date": "2026-07-16", "station": "Intermarché", "carte": "4789", "immat": "GD-826-LP", "montant": 84.8, "type": "carburant"}, {"date": "2026-07-15", "station": "Carrefour", "carte": "1398", "immat": "GD-336-LG", "montant": 93.17, "type": "carburant"}, {"date": "2026-07-15", "station": "Eni", "carte": "3575", "immat": "HD-837-HS", "montant": 108.37, "type": "carburant"}, {"date": "2026-07-15", "station": "Intermarché", "carte": "5391", "immat": "GD-200-LG", "montant": 96.54, "type": "carburant"}, {"date": "2026-07-15", "station": "Carrefour", "carte": "8233", "immat": "FR-242-KQ", "montant": 88.74, "type": "carburant"}, {"date": "2026-07-14", "station": "Carrefour", "carte": "8670", "immat": "HD-707-HS", "montant": 96.07, "type": "carburant"}, {"date": "2026-07-13", "station": "Carrefour", "carte": "1398", "immat": null, "montant": 200.0, "type": "carburant"}, {"date": "2026-07-13", "station": "Carrefour", "carte": "1398", "immat": null, "montant": 200.0, "type": "carburant"}, {"date": "2026-07-13", "station": "Carrefour", "carte": "1398", "immat": null, "montant": 200.0, "type": "carburant"}, {"date": "2026-07-13", "station": "Carrefour", "carte": "6780", "immat": "HD-877-HS", "montant": 77.37, "type": "carburant"}, {"date": "2026-07-13", "station": "Total Energies", "carte": "2695", "immat": "HG-910-RY", "montant": 97.58, "type": "carburant"}, {"date": "2026-07-13", "station": "Carrefour", "carte": "0717", "immat": "FS-679-CY", "montant": 83.85, "type": "carburant"}, {"date": "2026-07-10", "station": "Intermarché", "carte": "4162", "immat": "HG-460-JD", "montant": 71.12, "type": "carburant"}, {"date": "2026-07-10", "station": "Total Energies", "carte": "7860", "immat": "GD-365-LG", "montant": 95.37, "type": "carburant"}, {"date": "2026-07-10", "station": "Système U", "carte": "3918", "immat": "GL-932-GJ", "montant": 100.0, "type": "carburant"}, {"date": "2026-07-10", "station": "Esso", "carte": "3345", "immat": "ES-336-ZN", "montant": 70.31, "type": "carburant"}, {"date": "2026-07-09", "station": "Carrefour", "carte": "8670", "immat": "HD-707-HS", "montant": 96.25, "type": "carburant"}, {"date": "2026-07-09", "station": "Total Energies", "carte": "7259", "immat": "GD-883-LP", "montant": 48.36, "type": "carburant"}, {"date": "2026-07-09", "station": "Intermarché", "carte": "9628", "immat": "HH-075-YE", "montant": 76.49, "type": "carburant"}, {"date": "2026-07-09", "station": "Total Energies", "carte": "0212", "immat": "HD-974-HS", "montant": 75.11, "type": "carburant"}, {"date": "2026-07-09", "station": "Avia", "carte": "4789", "immat": "GD-826-LP", "montant": 85.42, "type": "carburant"}, {"date": "2026-07-09", "station": "Total Access", "carte": "5391", "immat": "GD-200-LG", "montant": 85.66, "type": "carburant"}, {"date": "2026-07-08", "station": "Carrefour", "carte": "6780", "immat": "HD-877-HS", "montant": 86.38, "type": "carburant"}, {"date": "2026-07-08", "station": "Total Access", "carte": "2270", "immat": "GD-873-LP", "montant": 93.71, "type": "carburant"}, {"date": "2026-07-08", "station": "Esso", "carte": "3070", "immat": "GJ-486-ZJ", "montant": 91.12, "type": "carburant"}, {"date": "2026-07-08", "station": "Esso Express", "carte": "5963", "immat": "HG-463-JD", "montant": 81.43, "type": "carburant"}, {"date": "2026-07-08", "station": "Esso Express", "carte": "3345", "immat": "ES-336-ZN", "montant": 50.04, "type": "carburant"}, {"date": "2026-07-07", "station": "Total Energies", "carte": "8670", "immat": "HD-707-HS", "montant": 102.08, "type": "carburant"}, {"date": "2026-07-07", "station": "Système U", "carte": "8275", "immat": "GE-213-AG", "montant": 68.26, "type": "carburant"}, {"date": "2026-07-06", "station": "Auchan", "carte": "7046", "immat": "GD-382-LG", "montant": 98.82, "type": "carburant"}, {"date": "2026-07-03", "station": "Intermarché", "carte": "8064", "immat": "GD-856-LP", "montant": 93.36, "type": "carburant"}, {"date": "2026-07-03", "station": "Avia", "carte": "6780", "immat": "HD-877-HS", "montant": 200.0, "type": "carburant"}, {"date": "2026-07-03", "station": "Intermarché", "carte": "4250", "immat": "FT-026-QT", "montant": 54.16, "type": "carburant"}, {"date": "2026-07-03", "station": "Avia", "carte": "6780", "immat": "HD-877-HS", "montant": 93.82, "type": "carburant"}, {"date": "2026-07-03", "station": "Intermarché", "carte": "7860", "immat": "GD-365-LG", "montant": 84.57, "type": "carburant"}, {"date": "2026-07-03", "station": "Total Access", "carte": "8670", "immat": "HD-707-HS", "montant": 85.06, "type": "carburant"}, {"date": "2026-07-03", "station": "Intermarché", "carte": "4789", "immat": "GD-826-LP", "montant": 77.4, "type": "carburant"}, {"date": "2026-07-02", "station": "Total Access", "carte": "5391", "immat": null, "montant": 11.34, "type": "carburant"}, {"date": "2026-07-02", "station": "Total Access", "carte": "5391", "immat": "GD-200-LG", "montant": 85.43, "type": "carburant"}, {"date": "2026-07-02", "station": "Total Access", "carte": "3575", "immat": "HD-837-HS", "montant": 91.32, "type": "carburant"}, {"date": "2026-07-02", "station": "Dyneff", "carte": "5963", "immat": "HG-463-JD", "montant": 98.48, "type": "carburant"}, {"date": "2026-07-01", "station": "Intermarché", "carte": "9628", "immat": "HH-075-YE", "montant": 77.04, "type": "carburant"}, {"date": "2026-07-01", "station": "Total Energies", "carte": "7259", "immat": "GD-883-LP", "montant": 36.5, "type": "carburant"}, {"date": "2026-07-01", "station": "Intermarché", "carte": "8670", "immat": "HD-707-HS", "montant": 66.8, "type": "carburant"}, {"date": "2026-07-01", "station": "Intermarché", "carte": "8064", "immat": "GD-856-LP", "montant": 92.22, "type": "carburant"}, {"date": "2026-06-30", "station": "Total Energies", "carte": "8670", "immat": "HD-707-HS", "montant": 94.54, "type": "carburant"}, {"date": "2026-06-30", "station": "Carrefour", "carte": "0717", "immat": "FS-679-CY", "montant": 83.77, "type": "carburant"}, {"date": "2026-06-29", "station": "Avia", "carte": "5963", "immat": "HG-463-JD", "montant": 40.4, "type": "carburant"}, {"date": "2026-06-29", "station": "Intermarché", "carte": "4789", "immat": "GD-826-LP", "montant": 85.86, "type": "carburant"}, {"date": "2026-06-29", "station": "Total Energies", "carte": "6780", "immat": "HD-877-HS", "montant": 80.69, "type": "carburant"}, {"date": "2026-06-29", "station": "Intermarché", "carte": "6514", "immat": "FQ-419-LS", "montant": 140.01, "type": "carburant"}, {"date": "2026-06-29", "station": "Total Energies", "carte": "2695", "immat": "HG-910-RY", "montant": 90.37, "type": "carburant"}, {"date": "2026-06-27", "station": "Total Energies", "carte": "7259", "immat": "GD-883-LP", "montant": 98.35, "type": "carburant"}, {"date": "2026-06-26", "station": "Carrefour", "carte": "6780", "immat": "HD-877-HS", "montant": 51.56, "type": "carburant"}, {"date": "2026-06-26", "station": "Carrefour", "carte": "5391", "immat": "GD-200-LG", "montant": 98.47, "type": "carburant"}, {"date": "2026-06-26", "station": "Total Access", "carte": "8670", "immat": "HD-707-HS", "montant": 5.84, "type": "carburant"}, {"date": "2026-06-26", "station": "Total Access", "carte": "8670", "immat": "HD-707-HS", "montant": 91.2, "type": "carburant"}, {"date": "2026-06-26", "station": "Esso Express", "carte": "3345", "immat": "ES-336-ZN", "montant": 65.37, "type": "carburant"}, {"date": "2026-06-25", "station": "Carrefour", "carte": "8233", "immat": "FR-242-KQ", "montant": 78.93, "type": "carburant"}, {"date": "2026-06-25", "station": "Total Energies", "carte": "7860", "immat": "GD-365-LG", "montant": 96.08, "type": "carburant"}]}</script>
+
 <script type="text/plain" id="app-src">
-const { useState, useMemo, createContext, useContext } = React;
+const { useState, useMemo } = React;
 
 /* ==========================================================================
-   SCOP CAE Flotte — Démo web (Tableau de bord + Véhicules)
-   Mobile-first, français. Données de démonstration en mémoire.
-   Architecture prête pour Supabase : voir /supabase/migrations.
+   SCOP CAE Flotte — données réelles PIANA (flotte + cartes + carburant)
    ========================================================================== */
-
-/* ---------- Données de démonstration (miroir du seed SQL) ---------------- */
-const DRIVERS = [
-  { id:'d1', nom:'Martin',  prenom:'Julien', equipe:'Équipe A', fonction:'Électricien',   tel:'0611000101', permis:'B-123456', permisValid:'2028-05-30', statut:'disponible' },
-  { id:'d2', nom:'Bernard', prenom:'Sophie', equipe:'Équipe A', fonction:'Chef d’équipe', tel:'0611000102', permis:'B-223456', permisValid:'2027-11-15', statut:'disponible' },
-  { id:'d3', nom:'Petit',   prenom:'Karim',  equipe:'Équipe B', fonction:'Électricien',   tel:'0611000103', permis:'B-323456', permisValid:'2026-09-01', statut:'indisponible' },
-  { id:'d4', nom:'Durand',  prenom:'Marie',  equipe:'Équipe B', fonction:'Monteur',       tel:'0611000104', permis:'B-423456', permisValid:'2029-02-20', statut:'disponible' },
-  { id:'d5', nom:'Moreau',  prenom:'Thomas', equipe:'Logistique', fonction:'Chauffeur-livreur', tel:'0611000105', permis:'C-523456', permisValid:'2027-06-10', statut:'disponible' },
-];
-
-const VEHICLES = [
-  { id:'v1', immat:'EF-123-AB', marque:'Renault', modele:'Master L3H2', annee:2022, motorisation:'diesel', type:'Fourgon', capacite:1400, volume:13.0, km:68450, conducteur:'d1', statut:'en_mission', ct:'2026-11-20', assurance:'2026-12-31', revision:'2026-09-15', detention:'credit_bail', kmMax:150000, cout:489, carte:'TOTAL-0012', conso:9.8 },
-  { id:'v2', immat:'EF-456-CD', marque:'Peugeot', modele:'Expert',      annee:2021, motorisation:'diesel', type:'Fourgonnette', capacite:1000, volume:6.6, km:94210, conducteur:'d2', statut:'disponible', ct:'2026-08-05', assurance:'2027-01-10', revision:'2026-08-01', detention:'location', kmMax:120000, cout:389, carte:'TOTAL-0013', conso:7.9 },
-  { id:'v3', immat:'EF-789-EF', marque:'Citroën', modele:'Jumper',      annee:2020, motorisation:'diesel', type:'Fourgon', capacite:1500, volume:15.0, km:131980, conducteur:'d3', statut:'en_entretien', ct:'2026-07-30', assurance:'2026-10-01', revision:'2026-07-25', detention:'propriete', kmMax:null, cout:0, carte:'TOTAL-0014', conso:11.2 },
-  { id:'v4', immat:'EF-012-GH', marque:'Renault', modele:'Kangoo',      annee:2023, motorisation:'electrique', type:'VUL léger', capacite:650, volume:3.9, km:21340, conducteur:'d4', statut:'disponible', ct:'2027-03-12', assurance:'2027-02-28', revision:'2026-11-01', detention:'credit_bail', kmMax:100000, cout:349, carte:'ELEC-0001', conso:0 },
-  { id:'v5', immat:'EF-345-IJ', marque:'Iveco',   modele:'Daily',       annee:2019, motorisation:'diesel', type:'Camion léger', capacite:2800, volume:19.6, km:178500, conducteur:'d5', statut:'immobilise', ct:'2026-08-18', assurance:'2026-12-05', revision:'2026-08-10', detention:'propriete', kmMax:null, cout:0, carte:'TOTAL-0015', conso:14.6 },
-  { id:'v6', immat:'EF-678-KL', marque:'Volkswagen', modele:'Transporter', annee:2022, motorisation:'diesel', type:'Fourgonnette', capacite:1200, volume:9.3, km:55600, conducteur:null, statut:'reserve', ct:'2027-01-25', assurance:'2027-03-15', revision:'2026-12-20', detention:'location', kmMax:130000, cout:415, carte:'TOTAL-0016', conso:8.4 },
-];
-
-const MAINTENANCE = [
-  { id:'m1', vehicle:'v3', type:'Révision', statut:'en_cours',  date:'2026-07-25', cout:890, garage:'Garage Central Lyon' },
-  { id:'m2', vehicle:'v1', type:'Contrôle technique', statut:'planifie', date:'2026-11-20', cout:85, garage:'Autosur Bron' },
-  { id:'m3', vehicle:'v2', type:'Vidange', statut:'planifie', date:'2026-08-01', cout:180, garage:'Garage Central Lyon' },
-  { id:'m4', vehicle:'v5', type:'Réparation embrayage', statut:'planifie', date:'2026-07-28', cout:1450, garage:'Garage PL Est' },
-];
-
-const ORDERS = [
-  { id:'o1', num:'CMD-2026-00001', type:'Enlèvement fournisseur', chantier:'Écoles Bron', date:'2026-07-25', priorite:'haute', statut:'a_planifier' },
-  { id:'o2', num:'CMD-2026-00002', type:'Livraison chantier', chantier:'Part-Dieu', date:'2026-07-25', priorite:'urgente', statut:'a_planifier' },
-  { id:'o3', num:'CMD-2026-00003', type:'Dépannage', chantier:'Lyon 6', date:'2026-07-24', priorite:'urgente', statut:'en_cours' },
-  { id:'o4', num:'CMD-2026-00004', type:'Enlèvement fournisseur', chantier:'Saint-Priest', date:'2026-07-26', priorite:'normale', statut:'planifiee' },
-  { id:'o5', num:'CMD-2026-00005', type:'Retour dépôt', chantier:'Écoles Bron', date:'2026-07-23', priorite:'basse', statut:'en_retard' },
-];
+const DATA = JSON.parse(document.getElementById('piana-data').textContent);
+const VEHICLES = DATA.vehicles;   // {immat, marque, modele, carburant, conducteur, carte, statut}
+const FUEL = DATA.fuel;           // {date, station, carte, immat, montant, type}
 
 const TODAY = new Date('2026-07-24');
 
 /* ---------- Référentiels d'affichage ------------------------------------- */
 const ROLES = {
   administrateur:      { label:'Administrateur', desc:'Accès complet' },
-  gestionnaire_flotte: { label:'Gestionnaire de flotte', desc:'Véhicules, entretiens, stats' },
+  gestionnaire_flotte: { label:'Gestionnaire de flotte', desc:'Véhicules, carburant, stats' },
   charge_affaires:     { label:'Chargé d’affaires', desc:'Commandes, tournées, livraisons' },
   conducteur:          { label:'Conducteur', desc:'Missions, trajets, carburant' },
   consultation:        { label:'Consultation', desc:'Lecture seule' },
 };
-
 const VSTATUS = {
-  disponible:    { label:'Disponible', cls:'bg-emerald-100 text-emerald-700', dot:'bg-emerald-500' },
-  reserve:       { label:'Réservé', cls:'bg-sky-100 text-sky-700', dot:'bg-sky-500' },
-  en_mission:    { label:'En mission', cls:'bg-amber-100 text-amber-700', dot:'bg-amber-500' },
-  en_entretien:  { label:'En entretien', cls:'bg-orange-100 text-orange-700', dot:'bg-orange-500' },
-  immobilise:    { label:'Immobilisé', cls:'bg-rose-100 text-rose-700', dot:'bg-rose-500' },
+  disponible:   { label:'Disponible', cls:'bg-emerald-100 text-emerald-700', dot:'bg-emerald-500' },
+  en_mission:   { label:'En mission', cls:'bg-amber-100 text-amber-700', dot:'bg-amber-500' },
+  en_entretien: { label:'En entretien', cls:'bg-orange-100 text-orange-700', dot:'bg-orange-500' },
+  immobilise:   { label:'Immobilisé', cls:'bg-rose-100 text-rose-700', dot:'bg-rose-500' },
 };
-
-const PRIORITE = {
-  urgente:{ label:'Urgente', cls:'bg-rose-100 text-rose-700' },
-  haute:  { label:'Haute', cls:'bg-amber-100 text-amber-700' },
-  normale:{ label:'Normale', cls:'bg-slate-100 text-slate-600' },
-  basse:  { label:'Basse', cls:'bg-slate-100 text-slate-500' },
-};
-
-const OSTATUS = {
-  a_planifier:{ label:'À planifier', cls:'bg-sky-100 text-sky-700' },
-  planifiee:  { label:'Planifiée', cls:'bg-indigo-100 text-indigo-700' },
-  en_cours:   { label:'En cours', cls:'bg-amber-100 text-amber-700' },
-  livree:     { label:'Livrée', cls:'bg-emerald-100 text-emerald-700' },
-  en_retard:  { label:'En retard', cls:'bg-rose-100 text-rose-700' },
-};
-
 const NAV = [
   { key:'dashboard', label:'Tableau de bord', icon:'📊', ready:true },
+  { key:'vehicles',  label:'Véhicules', icon:'🚐', ready:true },
+  { key:'fuel',      label:'Carburant', icon:'⛽', ready:true },
   { key:'map',       label:'Carte', icon:'🗺️', ready:false },
   { key:'routes',    label:'Tournées', icon:'🧭', ready:false },
   { key:'orders',    label:'Commandes', icon:'📦', ready:false },
-  { key:'vehicles',  label:'Véhicules', icon:'🚐', ready:true },
   { key:'drivers',   label:'Conducteurs', icon:'👷', ready:false },
   { key:'sites',     label:'Chantiers', icon:'🏗️', ready:false },
-  { key:'fuel',      label:'Carburant', icon:'⛽', ready:false },
   { key:'maintenance',label:'Entretien', icon:'🔧', ready:false },
-  { key:'equipment', label:'Matériel', icon:'🧰', ready:false },
   { key:'incidents', label:'Incidents', icon:'⚠️', ready:false },
   { key:'reports',   label:'Rapports', icon:'📈', ready:false },
   { key:'settings',  label:'Paramètres', icon:'⚙️', ready:false },
@@ -128,30 +74,30 @@ const NAV = [
 
 /* ---------- Helpers ------------------------------------------------------- */
 const eur = n => (n||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
-const fdate = s => s ? new Date(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}) : '—';
-const daysTo = s => Math.round((new Date(s) - TODAY)/86400000);
-const driverName = id => { const d = DRIVERS.find(x=>x.id===id); return d ? `${d.prenom} ${d.nom}` : '—'; };
+const eur2 = n => (n||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
+const fdate = s => s ? new Date(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'}) : '—';
+const vByCard = c => VEHICLES.find(v => v.carte === c);
+const vByImmat = i => VEHICLES.find(v => v.immat === i);
+const driverOf = v => v && v.conducteur ? v.conducteur : '—';
+const carbLabel = c => c === 'essence' ? 'Essence (SP95-E10)' : 'Gazole (B7)';
 
+/* ---------- App ----------------------------------------------------------- */
 const App = () => {
   const [role, setRole] = useState(null);
   const [page, setPage] = useState('dashboard');
-  const [detail, setDetail] = useState(null); // véhicule sélectionné
+  const [detail, setDetail] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
-
   if (!role) return <Login onPick={setRole} />;
-
   const canWrite = role !== 'consultation';
-
   return (
     <div className="h-full flex flex-col md:flex-row">
-      {/* Sidebar desktop */}
       <aside className="hidden md:flex md:flex-col w-64 bg-brand text-slate-200 shrink-0">
         <Brand />
         <nav className="flex-1 overflow-y-auto py-2">
           {NAV.map(n => (
             <button key={n.key} onClick={()=>{setPage(n.key);setDetail(null);}}
-              className={`w-full flex items-center gap-3 px-5 py-2.5 text-sm text-left hover:bg-brand-500 transition
-                ${page===n.key?'bg-brand-500 border-l-4 border-accent font-medium text-white':'border-l-4 border-transparent'}`}>
+              className={"w-full flex items-center gap-3 px-5 py-2.5 text-sm text-left hover:bg-brand-500 transition " +
+                (page===n.key?'bg-brand-500 border-l-4 border-accent font-medium text-white':'border-l-4 border-transparent')}>
               <span className="text-lg">{n.icon}</span>{n.label}
               {!n.ready && <span className="ml-auto text-[10px] text-slate-500">bientôt</span>}
             </button>
@@ -159,35 +105,29 @@ const App = () => {
         </nav>
         <RoleFooter role={role} onChange={()=>setRole(null)} />
       </aside>
-
-      {/* Colonne principale */}
       <div className="flex-1 flex flex-col min-w-0">
         <Header page={page} role={role} onMenu={()=>setMenuOpen(true)} />
         <main className="flex-1 overflow-y-auto pb-24 md:pb-6">
-          {page==='dashboard' && <Dashboard onOpenVehicle={v=>{setPage('vehicles');setDetail(v);}} setPage={setPage} />}
+          {page==='dashboard' && <Dashboard setPage={setPage} onOpenVehicle={v=>{setPage('vehicles');setDetail(v);}} />}
           {page==='vehicles'  && <Vehicles detail={detail} setDetail={setDetail} canWrite={canWrite} />}
-          {!['dashboard','vehicles'].includes(page) && <Placeholder page={page} />}
+          {page==='fuel'      && <Fuel />}
+          {!['dashboard','vehicles','fuel'].includes(page) && <Placeholder page={page} />}
         </main>
-        {/* Bottom nav mobile */}
         <BottomNav page={page} setPage={p=>{setPage(p);setDetail(null);}} />
       </div>
-
-      {/* Menu mobile complet */}
       {menuOpen && <MobileMenu page={page} setPage={p=>{setPage(p);setDetail(null);setMenuOpen(false);}} role={role} onClose={()=>setMenuOpen(false)} onChangeRole={()=>setRole(null)} />}
-      {/* Actions rapides mobile */}
-      {role==='conducteur' && <QuickActions />}
     </div>
   );
 };
 
-/* ---------- Écran de connexion (démo) ------------------------------------ */
+/* ---------- Login --------------------------------------------------------- */
 const Login = ({ onPick }) => (
   <div className="h-full flex items-center justify-center p-6 bg-brand">
     <div className="w-full max-w-md">
       <div className="text-center mb-8">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-accent text-brand text-3xl font-black mb-3">⚡</div>
         <h1 className="text-2xl font-bold text-white">SCOP CAE Flotte</h1>
-        <p className="text-slate-400 text-sm mt-1">Gestion de flotte — entreprise d'électricité</p>
+        <p className="text-slate-400 text-sm mt-1">Gestion de flotte — données PIANA intégrées</p>
       </div>
       <div className="bg-white rounded-2xl p-5 shadow-xl">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Choisir un rôle (démo)</p>
@@ -196,16 +136,13 @@ const Login = ({ onPick }) => (
             <button key={k} onClick={()=>onPick(k)}
               className="w-full flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-accent hover:bg-amber-50 transition text-left">
               <div className="w-9 h-9 rounded-lg bg-brand text-white flex items-center justify-center text-sm font-bold">{r.label[0]}</div>
-              <div>
-                <div className="font-medium text-slate-800 text-sm">{r.label}</div>
-                <div className="text-xs text-slate-500">{r.desc}</div>
-              </div>
+              <div><div className="font-medium text-slate-800 text-sm">{r.label}</div><div className="text-xs text-slate-500">{r.desc}</div></div>
               <span className="ml-auto text-slate-300">→</span>
             </button>
           ))}
         </div>
       </div>
-      <p className="text-center text-slate-500 text-xs mt-4">Authentification réelle via Supabase Auth en production</p>
+      <p className="text-center text-slate-500 text-xs mt-4">30 véhicules · {FUEL.length} transactions carburant réelles</p>
     </div>
   </div>
 );
@@ -216,7 +153,6 @@ const Brand = () => (
     <div><div className="font-bold text-white leading-tight">SCOP CAE</div><div className="text-xs text-slate-400">Flotte</div></div>
   </div>
 );
-
 const RoleFooter = ({ role, onChange }) => (
   <div className="p-4 border-t border-brand-500">
     <div className="text-xs text-slate-400">Connecté en tant que</div>
@@ -224,7 +160,6 @@ const RoleFooter = ({ role, onChange }) => (
     <button onClick={onChange} className="mt-2 text-xs text-accent hover:underline">Changer de rôle</button>
   </div>
 );
-
 const Header = ({ page, role, onMenu }) => {
   const title = NAV.find(n=>n.key===page)?.label || 'SCOP CAE Flotte';
   return (
@@ -233,121 +168,111 @@ const Header = ({ page, role, onMenu }) => {
       <div className="md:hidden w-8 h-8 rounded-lg bg-accent text-brand flex items-center justify-center font-black">⚡</div>
       <h1 className="font-bold text-slate-800 text-lg md:text-xl">{title}</h1>
       <div className="ml-auto flex items-center gap-3">
-        <button className="relative text-xl text-slate-500">🔔<span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[10px] rounded-full flex items-center justify-center">4</span></button>
-        <div className="hidden md:block text-right">
-          <div className="text-sm font-medium text-slate-700">{ROLES[role].label}</div>
-        </div>
+        <span className="hidden sm:inline text-xs px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium">● Données PIANA</span>
         <div className="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center text-sm font-bold">{ROLES[role].label[0]}</div>
       </div>
     </header>
   );
 };
 
-/* ---------- Tableau de bord ---------------------------------------------- */
-const Dashboard = ({ onOpenVehicle, setPage }) => {
-  const stats = useMemo(() => {
-    const by = s => VEHICLES.filter(v=>v.statut===s).length;
-    return { dispo:by('disponible'), mission:by('en_mission'), entretien:by('en_entretien'), immob:by('immobilise'), reserve:by('reserve') };
-  }, []);
-  const coutMensuel = VEHICLES.reduce((s,v)=>s+(v.cout||0),0);
-  const consoMoy = (VEHICLES.filter(v=>v.conso>0).reduce((s,v)=>s+v.conso,0)/VEHICLES.filter(v=>v.conso>0).length).toFixed(1);
-  const docsExpirent = VEHICLES.flatMap(v => [
-    {v, type:'Assurance', date:v.assurance}, {v, type:'Contrôle technique', date:v.ct}
-  ]).filter(d => daysTo(d.date) <= 45 && daysTo(d.date) >= -30).sort((a,b)=>new Date(a.date)-new Date(b.date));
-  const entretiens = MAINTENANCE.filter(m=>m.statut!=='realise').sort((a,b)=>new Date(a.date)-new Date(b.date));
-  const aPlanifier = ORDERS.filter(o=>o.statut==='a_planifier').length;
-  const enRetard = ORDERS.filter(o=>o.statut==='en_retard').length;
+/* ---------- Agrégations carburant ---------------------------------------- */
+function fuelStats() {
+  const fuelTx = FUEL.filter(f => f.type === 'carburant');
+  const total = fuelTx.reduce((s,f)=>s+f.montant,0);
+  const byVehicle = {};
+  fuelTx.forEach(f => { if(f.immat){ byVehicle[f.immat]=(byVehicle[f.immat]||0)+f.montant; } });
+  const byStation = {};
+  fuelTx.forEach(f => { byStation[f.station]=(byStation[f.station]||0)+f.montant; });
+  const noVehicle = fuelTx.filter(f=>!f.immat);
+  const big = fuelTx.filter(f=>f.montant>=150);
+  return { fuelTx, total, byVehicle, byStation, noVehicle, big, count: fuelTx.length };
+}
 
+/* ---------- Tableau de bord ---------------------------------------------- */
+const Dashboard = ({ setPage, onOpenVehicle }) => {
+  const s = useMemo(fuelStats, []);
+  const diesel = VEHICLES.filter(v=>v.carburant==='diesel').length;
+  const essence = VEHICLES.filter(v=>v.carburant==='essence').length;
+  const topVeh = Object.entries(s.byVehicle).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const topStation = Object.entries(s.byStation).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const stationMax = topStation.length ? topStation[0][1] : 1;
+  const recent = s.fuelTx.slice(0,6);
+  const avgPlein = s.count ? s.total/s.count : 0;
   return (
     <div className="p-4 md:p-6 space-y-6 max-w-6xl mx-auto">
-      {/* KPI statuts */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        <Kpi label="Disponibles" value={stats.dispo} tone="emerald" onClick={()=>setPage('vehicles')} />
-        <Kpi label="En mission" value={stats.mission} tone="amber" onClick={()=>setPage('vehicles')} />
-        <Kpi label="En entretien" value={stats.entretien} tone="orange" onClick={()=>setPage('vehicles')} />
-        <Kpi label="Immobilisés" value={stats.immob} tone="rose" onClick={()=>setPage('vehicles')} />
-        <Kpi label="Réservés" value={stats.reserve} tone="sky" onClick={()=>setPage('vehicles')} />
-      </div>
-
-      {/* KPI chiffres clés */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <StatCard icon="🛣️" label="Km aujourd'hui" value="412 km" sub="6 trajets" />
-        <StatCard icon="📅" label="Km ce mois" value="9 840 km" sub="+4% vs mois préc." />
-        <StatCard icon="⛽" label="Conso. moyenne" value={consoMoy+' L/100'} sub="flotte thermique" />
-        <StatCard icon="💶" label="Coût flotte / mois" value={eur(coutMensuel)} sub="détention" />
+        <Kpi label="Véhicules" value={VEHICLES.length} tone="sky" onClick={()=>setPage('vehicles')} />
+        <Kpi label="Dépense carburant (30 j)" value={eur(s.total)} tone="amber" onClick={()=>setPage('fuel')} small />
+        <Kpi label="Pleins (30 j)" value={s.count} tone="emerald" onClick={()=>setPage('fuel')} />
+        <Kpi label="Plein moyen" value={eur(avgPlein)} tone="orange" onClick={()=>setPage('fuel')} />
       </div>
 
-      {/* Alertes + regroupement */}
-      <div className="grid md:grid-cols-3 gap-4">
-        <AlertTile tone="sky" title="Commandes à planifier" value={aPlanifier} action="Planifier" onClick={()=>setPage('routes')} />
-        <AlertTile tone="rose" title="Commandes en retard" value={enRetard} action="Voir" onClick={()=>setPage('orders')} />
-        <AlertTile tone="emerald" title="Km économisés (regroupement)" value="128 km" sub="ce mois" />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <StatCard icon="⛽" label="Gazole B7" value={diesel+" véh."} sub="motorisation diesel" />
+        <StatCard icon="🔋" label="SP95-E10" value={essence+" véh."} sub="motorisation essence" />
+        <StatCard icon="💳" label="Cartes actives" value={VEHICLES.filter(v=>v.carte).length} sub="cartes pro affectées" />
+        <StatCard icon="🏪" label="Enseignes" value={Object.keys(s.byStation).length} sub="stations fréquentées" />
       </div>
+
+      {(s.noVehicle.length>0 || s.big.length>0) && (
+        <div className="grid md:grid-cols-2 gap-4">
+          {s.big.length>0 && <AlertTile tone="rose" title="Pleins ≥ 150 €" value={s.big.length} sub="à vérifier (montants élevés)" action="Voir carburant" onClick={()=>setPage('fuel')} />}
+          {s.noVehicle.length>0 && <AlertTile tone="amber" title="Transactions sans véhicule" value={s.noVehicle.length} sub="carte non rattachée à un véhicule" action="Voir carburant" onClick={()=>setPage('fuel')} />}
+        </div>
+      )}
 
       <div className="grid md:grid-cols-2 gap-6">
-        {/* Prochains entretiens */}
-        <Panel title="Prochains entretiens" action="Entretien" onAction={()=>setPage('maintenance')}>
-          {entretiens.map(m => {
-            const v = VEHICLES.find(x=>x.id===m.vehicle);
-            const d = daysTo(m.date);
+        <Panel title="Top véhicules par dépense carburant (30 j)" action="Carburant" onAction={()=>setPage('fuel')}>
+          {topVeh.map(([immat,montant]) => {
+            const v = vByImmat(immat);
             return (
-              <Row key={m.id} onClick={()=>onOpenVehicle(v)}>
+              <Row key={immat} onClick={v?()=>onOpenVehicle(v):null}>
                 <div>
-                  <div className="font-medium text-slate-800 text-sm">{v.immat} · {m.type}</div>
-                  <div className="text-xs text-slate-500">{m.garage} · {eur(m.cout)}</div>
+                  <div className="font-medium text-slate-800 text-sm">{immat}</div>
+                  <div className="text-xs text-slate-500">{v ? v.marque+' '+v.modele+' · '+driverOf(v) : 'Véhicule hors flotte actuelle'}</div>
                 </div>
-                <Badge text={d<0?`Retard ${-d}j`:`Dans ${d}j`} cls={d<=3?'bg-rose-100 text-rose-700':'bg-amber-100 text-amber-700'} />
+                <Badge text={eur(montant)} cls="bg-amber-100 text-amber-700" />
               </Row>
             );
           })}
         </Panel>
 
-        {/* Documents bientôt expirés */}
-        <Panel title="Documents bientôt expirés" action="Véhicules" onAction={()=>setPage('vehicles')}>
-          {docsExpirent.slice(0,5).map((d,i) => {
-            const j = daysTo(d.date);
-            return (
-              <Row key={i} onClick={()=>onOpenVehicle(d.v)}>
-                <div>
-                  <div className="font-medium text-slate-800 text-sm">{d.v.immat} · {d.type}</div>
-                  <div className="text-xs text-slate-500">Échéance {fdate(d.date)}</div>
-                </div>
-                <Badge text={j<0?`Expiré`:`${j}j`} cls={j<0?'bg-rose-100 text-rose-700':j<=15?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600'} />
-              </Row>
-            );
-          })}
+        <Panel title="Dépense par enseigne (30 j)">
+          <div className="p-4 space-y-3">
+            {topStation.map(([st,montant]) => (
+              <div key={st}>
+                <div className="flex justify-between text-sm mb-1"><span className="text-slate-700">{st}</span><span className="font-medium text-slate-800">{eur(montant)}</span></div>
+                <div className="h-2 rounded-full bg-slate-100 overflow-hidden"><div className="h-full bg-accent rounded-full" style={{width:(montant/stationMax*100)+'%'}}></div></div>
+              </div>
+            ))}
+          </div>
         </Panel>
       </div>
 
-      {/* Anomalies conso */}
-      <Panel title="Alertes de consommation">
-        <Row>
-          <div>
-            <div className="font-medium text-slate-800 text-sm">EF-345-IJ · Iveco Daily</div>
-            <div className="text-xs text-slate-500">14,6 L/100 — supérieur de 22% à la moyenne du modèle</div>
-          </div>
-          <Badge text="Anomalie" cls="bg-rose-100 text-rose-700" />
-        </Row>
-        <Row>
-          <div>
-            <div className="font-medium text-slate-800 text-sm">EF-789-EF · Citroën Jumper</div>
-            <div className="text-xs text-slate-500">11,2 L/100 — à surveiller</div>
-          </div>
-          <Badge text="À surveiller" cls="bg-amber-100 text-amber-700" />
-        </Row>
+      <Panel title="Transactions carburant récentes" action="Tout voir" onAction={()=>setPage('fuel')}>
+        {recent.map((f,i) => {
+          const v = vByCard(f.carte);
+          return (
+            <Row key={i}>
+              <div>
+                <div className="font-medium text-slate-800 text-sm">{f.station} · {f.immat||'—'}</div>
+                <div className="text-xs text-slate-500">{fdate(f.date)} · carte *{f.carte} · {v?driverOf(v):'—'}</div>
+              </div>
+              <Badge text={"− "+eur2(f.montant)} cls="bg-slate-100 text-slate-700" />
+            </Row>
+          );
+        })}
       </Panel>
+
+      <p className="text-xs text-slate-400">Consommation L/100 non incluse dans ce flux PIANA (litres absents des transactions). Disponible via l'export PIANA — peut être ajoutée.</p>
     </div>
   );
 };
 
-/* ---------- Composants tableau de bord ----------------------------------- */
-const toneMap = {
-  emerald:'from-emerald-500 to-emerald-600', amber:'from-amber-500 to-amber-600',
-  orange:'from-orange-500 to-orange-600', rose:'from-rose-500 to-rose-600', sky:'from-sky-500 to-sky-600',
-};
-const Kpi = ({ label, value, tone, onClick }) => (
-  <button onClick={onClick} className={`bg-gradient-to-br ${toneMap[tone]} text-white rounded-2xl p-4 text-left shadow-sm hover:shadow-md transition`}>
-    <div className="text-3xl font-black leading-none">{value}</div>
+const toneMap = { emerald:'from-emerald-500 to-emerald-600', amber:'from-amber-500 to-amber-600', orange:'from-orange-500 to-orange-600', rose:'from-rose-500 to-rose-600', sky:'from-sky-500 to-sky-600' };
+const Kpi = ({ label, value, tone, onClick, small }) => (
+  <button onClick={onClick} className={"bg-gradient-to-br "+toneMap[tone]+" text-white rounded-2xl p-4 text-left shadow-sm hover:shadow-md transition"}>
+    <div className={(small?"text-2xl":"text-3xl")+" font-black leading-none"}>{value}</div>
     <div className="text-xs mt-1 opacity-90">{label}</div>
   </button>
 );
@@ -361,8 +286,7 @@ const StatCard = ({ icon, label, value, sub }) => (
 );
 const AlertTile = ({ tone, title, value, sub, action, onClick }) => (
   <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-4">
-    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl font-black
-      ${tone==='rose'?'bg-rose-100 text-rose-600':tone==='sky'?'bg-sky-100 text-sky-600':'bg-emerald-100 text-emerald-600'}`}>{value}</div>
+    <div className={"w-12 h-12 rounded-xl flex items-center justify-center text-xl font-black "+(tone==='rose'?'bg-rose-100 text-rose-600':'bg-amber-100 text-amber-600')}>{value}</div>
     <div className="min-w-0">
       <div className="text-sm font-medium text-slate-700">{title}</div>
       {sub && <div className="text-xs text-slate-400">{sub}</div>}
@@ -380,164 +304,199 @@ const Panel = ({ title, action, onAction, children }) => (
   </div>
 );
 const Row = ({ children, onClick }) => (
-  <div onClick={onClick} className={`flex items-center justify-between px-4 py-3 ${onClick?'cursor-pointer hover:bg-slate-50':''}`}>{children}</div>
+  <div onClick={onClick} className={"flex items-center justify-between px-4 py-3 "+(onClick?'cursor-pointer hover:bg-slate-50':'')}>{children}</div>
 );
-const Badge = ({ text, cls }) => <span className={`text-xs font-medium px-2 py-1 rounded-full whitespace-nowrap ${cls}`}>{text}</span>;
+const Badge = ({ text, cls }) => <span className={"text-xs font-medium px-2 py-1 rounded-full whitespace-nowrap "+cls}>{text}</span>;
 
-/* ---------- Module Véhicules --------------------------------------------- */
+/* ---------- Véhicules ----------------------------------------------------- */
 const Vehicles = ({ detail, setDetail, canWrite }) => {
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('tous');
   if (detail) return <VehicleDetail v={detail} onBack={()=>setDetail(null)} canWrite={canWrite} />;
-
   const list = VEHICLES.filter(v => {
-    const okF = filter==='tous' || v.statut===filter;
-    const okQ = !q || `${v.immat} ${v.marque} ${v.modele}`.toLowerCase().includes(q.toLowerCase());
+    const okF = filter==='tous' || v.carburant===filter;
+    const okQ = !q || (v.immat+' '+v.marque+' '+v.modele+' '+(v.conducteur||'')).toLowerCase().includes(q.toLowerCase());
     return okF && okQ;
   });
-
   return (
     <div className="p-4 md:p-6 space-y-4 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row gap-3">
-        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Rechercher immat., marque, modèle…"
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Rechercher immat., modèle, conducteur…"
           className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40" />
         {canWrite && <button className="px-4 py-2.5 rounded-xl bg-brand text-white text-sm font-medium hover:bg-brand-600">+ Nouveau véhicule</button>}
       </div>
-
       <div className="flex gap-2 overflow-x-auto pb-1">
-        {['tous',...Object.keys(VSTATUS)].map(k => (
+        {[['tous','Tous'],['diesel','Gazole B7'],['essence','SP95-E10']].map(([k,l]) => (
           <button key={k} onClick={()=>setFilter(k)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition
-              ${filter===k?'bg-brand text-white border-brand':'bg-white text-slate-600 border-slate-200 hover:border-slate-300'}`}>
-            {k==='tous'?'Tous':VSTATUS[k].label}
-          </button>
+            className={"px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition "+(filter===k?'bg-brand text-white border-brand':'bg-white text-slate-600 border-slate-200 hover:border-slate-300')}>{l}</button>
         ))}
+        <span className="ml-auto text-xs text-slate-400 self-center whitespace-nowrap">{list.length} véhicules</span>
       </div>
-
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {list.map(v => <VehicleCard key={v.id} v={v} onClick={()=>setDetail(v)} />)}
-        {list.length===0 && <div className="col-span-full text-center text-slate-400 py-12 text-sm">Aucun véhicule ne correspond.</div>}
+        {list.map(v => <VehicleCard key={v.immat} v={v} onClick={()=>setDetail(v)} />)}
       </div>
     </div>
   );
 };
-
 const VehicleCard = ({ v, onClick }) => {
-  const st = VSTATUS[v.statut];
-  const ctJ = daysTo(v.ct), assJ = daysTo(v.assurance);
+  const st = VSTATUS[v.statut] || VSTATUS.disponible;
+  const spend = FUEL.filter(f=>f.immat===v.immat && f.type==='carburant').reduce((s,f)=>s+f.montant,0);
   return (
     <button onClick={onClick} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 text-left hover:shadow-md hover:border-slate-200 transition">
       <div className="flex items-start justify-between">
         <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl">🚐</div>
-        <span className={`text-xs font-medium px-2 py-1 rounded-full ${st.cls}`}><span className={`inline-block w-1.5 h-1.5 rounded-full mr-1 ${st.dot}`}></span>{st.label}</span>
+        <span className={"text-xs font-medium px-2 py-1 rounded-full "+st.cls}><span className={"inline-block w-1.5 h-1.5 rounded-full mr-1 "+st.dot}></span>{st.label}</span>
       </div>
       <div className="mt-3">
         <div className="font-bold text-slate-800">{v.immat}</div>
-        <div className="text-sm text-slate-500">{v.marque} {v.modele} · {v.annee}</div>
+        <div className="text-sm text-slate-500">{v.marque} {v.modele}</div>
       </div>
       <div className="flex items-center justify-between mt-3 text-xs text-slate-500">
-        <span>{v.km.toLocaleString('fr-FR')} km</span>
-        <span>{driverName(v.conducteur)}</span>
+        <span>{driverOf(v)}</span>
+        <span>{v.carte?'carte *'+v.carte:'sans carte'}</span>
       </div>
-      {(ctJ<=45 || assJ<=45) && (
-        <div className="mt-2 flex gap-1 flex-wrap">
-          {ctJ<=45 && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">CT {ctJ<0?'expiré':ctJ+'j'}</span>}
-          {assJ<=45 && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">Assur. {assJ<0?'expirée':assJ+'j'}</span>}
-        </div>
-      )}
+      <div className="mt-2 flex items-center justify-between">
+        <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-50 text-slate-600">{v.carburant==='essence'?'SP95-E10':'Gazole B7'}</span>
+        {spend>0 && <span className="text-[11px] text-amber-700 font-medium">{eur(spend)} / 30 j</span>}
+      </div>
     </button>
   );
 };
-
 const VehicleDetail = ({ v, onBack, canWrite }) => {
-  const st = VSTATUS[v.statut];
-  const maint = MAINTENANCE.filter(m=>m.vehicle===v.id);
+  const st = VSTATUS[v.statut] || VSTATUS.disponible;
+  const tx = FUEL.filter(f=>f.immat===v.immat).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const spend = tx.filter(f=>f.type==='carburant').reduce((s,f)=>s+f.montant,0);
   const F = ({ label, value }) => (
     <div className="py-2.5 flex justify-between gap-4 border-b border-slate-50">
       <span className="text-sm text-slate-500">{label}</span>
       <span className="text-sm font-medium text-slate-800 text-right">{value}</span>
     </div>
   );
-  const detent = { propriete:'Propriété', credit_bail:'Crédit-bail', location:'Location' }[v.detention];
   return (
     <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-4">
       <button onClick={onBack} className="text-sm text-slate-500 hover:text-slate-700">← Retour à la liste</button>
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
         <div className="bg-brand text-white p-5 flex items-center gap-4">
           <div className="w-16 h-16 rounded-2xl bg-brand-500 flex items-center justify-center text-3xl">🚐</div>
-          <div className="flex-1">
-            <div className="text-xl font-bold">{v.immat}</div>
-            <div className="text-slate-300 text-sm">{v.marque} {v.modele} · {v.annee}</div>
-          </div>
-          <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${st.cls}`}>{st.label}</span>
+          <div className="flex-1"><div className="text-xl font-bold">{v.immat}</div><div className="text-slate-300 text-sm">{v.marque} {v.modele}</div></div>
+          <span className={"text-xs font-medium px-2.5 py-1 rounded-full "+st.cls}>{st.label}</span>
         </div>
         <div className="grid md:grid-cols-2 gap-x-8 px-5 py-3">
           <div>
-            <SectionTitle>Caractéristiques</SectionTitle>
-            <F label="Type" value={v.type} />
-            <F label="Motorisation" value={v.motorisation} />
-            <F label="Capacité de chargement" value={v.capacite+' kg'} />
-            <F label="Volume utile" value={v.volume+' m³'} />
-            <F label="Kilométrage actuel" value={v.km.toLocaleString('fr-FR')+' km'} />
-            <F label="Conducteur habituel" value={driverName(v.conducteur)} />
-            <F label="Carte carburant" value={v.carte} />
-            <F label="Conso. moyenne" value={v.conso>0?v.conso+' L/100':'— (électrique)'} />
+            <SectionTitle>Identité</SectionTitle>
+            <F label="Marque / Modèle" value={v.marque+' '+v.modele} />
+            <F label="Immatriculation" value={v.immat} />
+            <F label="Motorisation" value={carbLabel(v.carburant)} />
+            <F label="Conducteur" value={driverOf(v)} />
           </div>
           <div>
-            <SectionTitle>Administratif & détention</SectionTitle>
-            <F label="Contrôle technique" value={<Echeance date={v.ct} />} />
-            <F label="Assurance" value={<Echeance date={v.assurance} />} />
-            <F label="Prochaine révision" value={<Echeance date={v.revision} />} />
-            <F label="Type de détention" value={detent} />
-            <F label="Km max. contrat" value={v.kmMax?v.kmMax.toLocaleString('fr-FR')+' km':'—'} />
-            <F label="Coût mensuel" value={v.cout?eur(v.cout):'—'} />
+            <SectionTitle>Carburant (PIANA)</SectionTitle>
+            <F label="Carte pro" value={v.carte?('*'+v.carte):'—'} />
+            <F label="Dépense 30 j" value={eur2(spend)} />
+            <F label="Nombre de pleins" value={tx.filter(f=>f.type==='carburant').length} />
+            <F label="Statut" value={st.label} />
           </div>
         </div>
         {canWrite && (
           <div className="flex flex-wrap gap-2 px-5 py-4 border-t border-slate-100 bg-slate-50">
             <button className="px-3 py-2 rounded-lg bg-brand text-white text-sm">Modifier la fiche</button>
             <button className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm">Changer le statut</button>
-            <button className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm">Ajouter un document</button>
-            <button className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm">Planifier un entretien</button>
+            <button className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm">Ajouter CT / assurance</button>
           </div>
         )}
       </div>
-
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
-        <SectionTitle>Entretiens</SectionTitle>
-        {maint.length? maint.map(m => (
-          <div key={m.id} className="flex items-center justify-between py-2.5 border-b border-slate-50">
-            <div><div className="text-sm font-medium text-slate-800">{m.type}</div><div className="text-xs text-slate-500">{m.garage} · {eur(m.cout)}</div></div>
-            <div className="text-right"><div className="text-xs text-slate-500">{fdate(m.date)}</div><Badge text={m.statut==='en_cours'?'En cours':'Planifié'} cls={m.statut==='en_cours'?'bg-orange-100 text-orange-700':'bg-slate-100 text-slate-600'} /></div>
+        <SectionTitle>Transactions carburant</SectionTitle>
+        {tx.length ? tx.map((f,i) => (
+          <div key={i} className="flex items-center justify-between py-2.5 border-b border-slate-50">
+            <div><div className="text-sm font-medium text-slate-800">{f.station}</div><div className="text-xs text-slate-500">{fdate(f.date)} · carte *{f.carte}{f.type!=='carburant'?' · '+f.type:''}</div></div>
+            <span className="text-sm font-medium text-slate-800">− {eur2(f.montant)}</span>
           </div>
-        )) : <p className="text-sm text-slate-400 py-2">Aucun entretien enregistré.</p>}
+        )) : <p className="text-sm text-slate-400 py-2">Aucune transaction sur la période importée.</p>}
       </div>
     </div>
   );
 };
-
 const SectionTitle = ({ children }) => <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide pt-3 pb-1">{children}</div>;
-const Echeance = ({ date }) => {
-  const j = daysTo(date);
-  const cls = j<0?'text-rose-600':j<=45?'text-amber-600':'text-slate-800';
-  return <span className={cls}>{fdate(date)}{j<0?' (expiré)':j<=45?` (${j}j)`:''}</span>;
+
+/* ---------- Module Carburant --------------------------------------------- */
+const Fuel = () => {
+  const [q, setQ] = useState('');
+  const [veh, setVeh] = useState('tous');
+  const [station, setStation] = useState('tous');
+  const stations = useMemo(()=>['tous',...Array.from(new Set(FUEL.map(f=>f.station))).sort()],[]);
+  const vehs = useMemo(()=>['tous',...Array.from(new Set(FUEL.filter(f=>f.immat).map(f=>f.immat))).sort()],[]);
+  const list = FUEL.filter(f => {
+    const okV = veh==='tous' || f.immat===veh;
+    const okS = station==='tous' || f.station===station;
+    const okQ = !q || ((f.immat||'')+' '+f.station+' '+f.carte).toLowerCase().includes(q.toLowerCase());
+    return okV && okS && okQ;
+  }).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const total = list.filter(f=>f.type==='carburant').reduce((s,f)=>s+f.montant,0);
+  const exportCSV = () => {
+    const rows = [['Date','Enseigne','Carte','Vehicule','Conducteur','Type','Montant_EUR']]
+      .concat(list.map(f=>{const v=vByCard(f.carte);return [f.date,f.station,'*'+f.carte,f.immat||'',v?driverOf(v):'',f.type,String(f.montant).replace('.',',')];}));
+    const csv = rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
+    const blob = new Blob(["﻿"+csv],{type:'text/csv;charset=utf-8;'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='carburant_piana.csv'; a.click();
+  };
+  return (
+    <div className="p-4 md:p-6 space-y-4 max-w-6xl mx-auto">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <StatCard icon="💶" label="Total filtré" value={eur(total)} sub={list.filter(f=>f.type==='carburant').length+' pleins'} />
+        <StatCard icon="🚐" label="Véhicules" value={new Set(list.filter(f=>f.immat).map(f=>f.immat)).size} sub="concernés par le filtre" />
+        <StatCard icon="🏪" label="Enseignes" value={new Set(list.map(f=>f.station)).size} sub="dans la sélection" />
+        <StatCard icon="🧾" label="Transactions" value={list.length} sub="lignes affichées" />
+      </div>
+      <div className="flex flex-col md:flex-row gap-3">
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Rechercher (immat, enseigne, carte)…"
+          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40" />
+        <select value={veh} onChange={e=>setVeh(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+          {vehs.map(x=><option key={x} value={x}>{x==='tous'?'Tous véhicules':x}</option>)}
+        </select>
+        <select value={station} onChange={e=>setStation(e.target.value)} className="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+          {stations.map(x=><option key={x} value={x}>{x==='tous'?'Toutes enseignes':x}</option>)}
+        </select>
+        <button onClick={exportCSV} className="px-4 py-2.5 rounded-xl bg-brand text-white text-sm font-medium hover:bg-brand-600 whitespace-nowrap">Exporter CSV</button>
+      </div>
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div className="hidden md:grid grid-cols-12 gap-2 px-4 py-2 text-[11px] font-semibold text-slate-400 uppercase border-b border-slate-100">
+          <div className="col-span-2">Date</div><div className="col-span-3">Enseigne</div><div className="col-span-2">Véhicule</div><div className="col-span-3">Conducteur / carte</div><div className="col-span-2 text-right">Montant</div>
+        </div>
+        <div className="divide-y divide-slate-50 max-h-[60vh] overflow-y-auto">
+          {list.map((f,i) => {
+            const v = vByCard(f.carte);
+            return (
+              <div key={i} className="grid grid-cols-2 md:grid-cols-12 gap-1 md:gap-2 px-4 py-2.5 text-sm items-center">
+                <div className="md:col-span-2 text-slate-500 text-xs md:text-sm">{fdate(f.date)}</div>
+                <div className="md:col-span-3 font-medium text-slate-800">{f.station}{f.type!=='carburant' && <span className="ml-1 text-[10px] px-1 rounded bg-slate-100 text-slate-500">{f.type}</span>}</div>
+                <div className="md:col-span-2 text-slate-700">{f.immat || <span className="text-amber-600">sans véh.</span>}</div>
+                <div className="md:col-span-3 text-slate-500 text-xs md:text-sm">{v?driverOf(v):'—'} · *{f.carte}</div>
+                <div className="md:col-span-2 text-right font-medium text-slate-800">− {eur2(f.montant)}</div>
+              </div>
+            );
+          })}
+          {list.length===0 && <div className="text-center text-slate-400 py-10 text-sm">Aucune transaction.</div>}
+        </div>
+      </div>
+      <p className="text-xs text-slate-400">Source : PIANA (getpiana.com), {FUEL.length} transactions les plus récentes importées le 24/07/2026. Les litres/consommation L/100 nécessitent l'export PIANA.</p>
+    </div>
+  );
 };
 
-/* ---------- Modules à venir ---------------------------------------------- */
+/* ---------- Placeholder --------------------------------------------------- */
 const Placeholder = ({ page }) => {
   const n = NAV.find(x=>x.key===page);
   const desc = {
-    map:"Carte des véhicules actifs, dernière position, statut, conducteur, destination et ETA. Architecture prête pour Google Maps / Mapbox et boîtiers GPS.",
-    routes:"Planification et optimisation des tournées : sélection des commandes, proposition de véhicule/conducteur, ordre optimal des arrêts, glisser-déposer et recalcul. Optimisation simulée sans clé API.",
-    orders:"Création de commandes/missions (enlèvement fournisseur, livraison chantier, retour dépôt, dépannage) avec priorités, poids/volume et suivi de statut.",
+    map:"Carte des véhicules actifs, dernière position, statut, conducteur, destination et ETA. Architecture prête pour Google Maps / Mapbox.",
+    routes:"Planification et optimisation des tournées avec optimisation simulée sans clé API.",
+    orders:"Création de commandes/missions (enlèvement fournisseur, livraison chantier, retour dépôt, dépannage).",
     drivers:"Fiches conducteurs : coordonnées, équipe, permis, véhicule habituel et disponibilité.",
     sites:"Chantiers & affaires : client, adresse, chargé d'affaires, horaires d'accès et contraintes de livraison.",
-    fuel:"Saisie des pleins avec calcul automatique de la consommation L/100, coût/km et détection d'anomalies.",
-    maintenance:"Planification des révisions, vidanges, pneus, freins, CT et réparations avec alertes date/kilométrage.",
-    equipment:"Matériel embarqué par véhicule : inventaire, QR code, état, historique des transferts.",
-    incidents:"Déclaration d'incidents : type, photos, tiers, niveau d'immobilisation, coûts estimé/réel.",
-    reports:"Rapports et exports CSV/Excel : véhicules, trajets, dépenses, consommations, commandes, statistiques.",
-    settings:"Paramètres : utilisateurs, rôles, clés API cartographie, politique de conservation GPS, journal d'audit.",
+    maintenance:"Révisions, vidanges, pneus, freins, CT et réparations avec alertes date/kilométrage.",
+    incidents:"Déclaration d'incidents : type, photos, tiers, niveau d'immobilisation, coûts.",
+    reports:"Rapports et exports CSV/Excel : véhicules, dépenses, consommations, commandes.",
+    settings:"Paramètres : utilisateurs, rôles, clés API cartographie, connexion PIANA, journal d'audit.",
   }[page] || "Module en cours de construction.";
   return (
     <div className="p-6 max-w-2xl mx-auto">
@@ -546,7 +505,6 @@ const Placeholder = ({ page }) => {
         <h2 className="text-xl font-bold text-slate-800">{n?.label}</h2>
         <span className="inline-block mt-2 text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">Prochaine itération</span>
         <p className="text-slate-500 text-sm mt-4 leading-relaxed">{desc}</p>
-        <p className="text-slate-400 text-xs mt-4">Les tables et la structure de données de ce module existent déjà dans le schéma Supabase.</p>
       </div>
     </div>
   );
@@ -554,19 +512,18 @@ const Placeholder = ({ page }) => {
 
 /* ---------- Navigation mobile -------------------------------------------- */
 const BottomNav = ({ page, setPage }) => {
-  const items = NAV.filter(n=>['dashboard','vehicles','routes','orders','map'].includes(n.key));
+  const items = NAV.filter(n=>['dashboard','vehicles','fuel','map','orders'].includes(n.key));
   return (
     <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex safe-bottom z-20">
       {items.map(n => (
         <button key={n.key} onClick={()=>setPage(n.key)}
-          className={`flex-1 flex flex-col items-center py-2 text-[11px] ${page===n.key?'text-accent-600':'text-slate-500'}`}>
+          className={"flex-1 flex flex-col items-center py-2 text-[11px] "+(page===n.key?'text-accent-600':'text-slate-500')}>
           <span className="text-xl">{n.icon}</span>{n.label.split(' ')[0]}
         </button>
       ))}
     </nav>
   );
 };
-
 const MobileMenu = ({ page, setPage, role, onClose, onChangeRole }) => (
   <div className="md:hidden fixed inset-0 z-40" onClick={onClose}>
     <div className="absolute inset-0 bg-black/40"></div>
@@ -575,9 +532,8 @@ const MobileMenu = ({ page, setPage, role, onClose, onChangeRole }) => (
       <nav className="flex-1 overflow-y-auto py-2">
         {NAV.map(n => (
           <button key={n.key} onClick={()=>setPage(n.key)}
-            className={`w-full flex items-center gap-3 px-5 py-2.5 text-sm text-left hover:bg-brand-500 ${page===n.key?'bg-brand-500 border-l-4 border-accent text-white':'border-l-4 border-transparent'}`}>
-            <span className="text-lg">{n.icon}</span>{n.label}
-            {!n.ready && <span className="ml-auto text-[10px] text-slate-500">bientôt</span>}
+            className={"w-full flex items-center gap-3 px-5 py-2.5 text-sm text-left hover:bg-brand-500 "+(page===n.key?'bg-brand-500 border-l-4 border-accent text-white':'border-l-4 border-transparent')}>
+            <span className="text-lg">{n.icon}</span>{n.label}{!n.ready && <span className="ml-auto text-[10px] text-slate-500">bientôt</span>}
           </button>
         ))}
       </nav>
@@ -586,34 +542,13 @@ const MobileMenu = ({ page, setPage, role, onClose, onChangeRole }) => (
   </div>
 );
 
-/* ---------- Actions rapides conducteur (mobile) -------------------------- */
-const QuickActions = () => {
-  const [open, setOpen] = useState(false);
-  const actions = [
-    ['▶️','Démarrer une mission'], ['⏹️','Terminer une mission'], ['⛽','Saisir un plein'],
-    ['📸','Photographier le compteur'], ['⚠️','Signaler un incident'], ['🗺️','Consulter l’itinéraire'], ['📞','Appeler le chantier'],
-  ];
-  return (
-    <div className="md:hidden fixed right-4 bottom-20 z-30 flex flex-col items-end gap-2 safe-bottom">
-      {open && actions.map(([i,l]) => (
-        <button key={l} className="flex items-center gap-2 bg-white shadow-lg rounded-full pl-3 pr-4 py-2 text-sm text-slate-700 border border-slate-100">
-          <span>{i}</span>{l}
-        </button>
-      ))}
-      <button onClick={()=>setOpen(o=>!o)} className="w-14 h-14 rounded-full bg-accent text-brand text-2xl font-black shadow-xl">{open?'✕':'⚡'}</button>
-    </div>
-  );
-};
-
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
-// Enregistrement du service worker (PWA installable). Nécessite http(s) ou localhost.
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 
-<!-- Bootstrap : compile le code JSX avec le runtime classique, puis l'exécute. -->
 <script>
   (function () {
     var src = document.getElementById('app-src').textContent;
