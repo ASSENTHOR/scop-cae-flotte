@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>SCOP CAE Flotte</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        brand: { DEFAULT:'#0f172a', 600:'#1e293b', 500:'#334155' },
+        accent: { DEFAULT:'#f59e0b', 600:'#d97706' }
+      }}}
+    };
+  </script>
+  <style>
+    html,body,#root{height:100%}
+    body{background:#f1f5f9;-webkit-tap-highlight-color:transparent}
+    ::-webkit-scrollbar{width:8px;height:8px}
+    ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+    .safe-bottom{padding-bottom:env(safe-area-inset-bottom)}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useMemo, createContext, useContext } = React;
+
+/* ==========================================================================
+   SCOP CAE Flotte — Démo web (Tableau de bord + Véhicules)
+   Mobile-first, français. Données de démonstration en mémoire.
+   Architecture prête pour Supabase : voir /supabase/migrations.
+   ========================================================================== */
+
+/* ---------- Données de démonstration (miroir du seed SQL) ---------------- */
+const DRIVERS = [
+  { id:'d1', nom:'Martin',  prenom:'Julien', equipe:'Équipe A', fonction:'Électricien',   tel:'0611000101', permis:'B-123456', permisValid:'2028-05-30', statut:'disponible' },
+  { id:'d2', nom:'Bernard', prenom:'Sophie', equipe:'Équipe A', fonction:'Chef d’équipe', tel:'0611000102', permis:'B-223456', permisValid:'2027-11-15', statut:'disponible' },
+  { id:'d3', nom:'Petit',   prenom:'Karim',  equipe:'Équipe B', fonction:'Électricien',   tel:'0611000103', permis:'B-323456', permisValid:'2026-09-01', statut:'indisponible' },
+  { id:'d4', nom:'Durand',  prenom:'Marie',  equipe:'Équipe B', fonction:'Monteur',       tel:'0611000104', permis:'B-423456', permisValid:'2029-02-20', statut:'disponible' },
+  { id:'d5', nom:'Moreau',  prenom:'Thomas', equipe:'Logistique', fonction:'Chauffeur-livreur', tel:'0611000105', permis:'C-523456', permisValid:'2027-06-10', statut:'disponible' },
+];
+
+const VEHICLES = [
+  { id:'v1', immat:'EF-123-AB', marque:'Renault', modele:'Master L3H2', annee:2022, motorisation:'diesel', type:'Fourgon', capacite:1400, volume:13.0, km:68450, conducteur:'d1', statut:'en_mission', ct:'2026-11-20', assurance:'2026-12-31', revision:'2026-09-15', detention:'credit_bail', kmMax:150000, cout:489, carte:'TOTAL-0012', conso:9.8 },
+  { id:'v2', immat:'EF-456-CD', marque:'Peugeot', modele:'Expert',      annee:2021, motorisation:'diesel', type:'Fourgonnette', capacite:1000, volume:6.6, km:94210, conducteur:'d2', statut:'disponible', ct:'2026-08-05', assurance:'2027-01-10', revision:'2026-08-01', detention:'location', kmMax:120000, cout:389, carte:'TOTAL-0013', conso:7.9 },
+  { id:'v3', immat:'EF-789-EF', marque:'Citroën', modele:'Jumper',      annee:2020, motorisation:'diesel', type:'Fourgon', capacite:1500, volume:15.0, km:131980, conducteur:'d3', statut:'en_entretien', ct:'2026-07-30', assurance:'2026-10-01', revision:'2026-07-25', detention:'propriete', kmMax:null, cout:0, carte:'TOTAL-0014', conso:11.2 },
+  { id:'v4', immat:'EF-012-GH', marque:'Renault', modele:'Kangoo',      annee:2023, motorisation:'electrique', type:'VUL léger', capacite:650, volume:3.9, km:21340, conducteur:'d4', statut:'disponible', ct:'2027-03-12', assurance:'2027-02-28', revision:'2026-11-01', detention:'credit_bail', kmMax:100000, cout:349, carte:'ELEC-0001', conso:0 },
+  { id:'v5', immat:'EF-345-IJ', marque:'Iveco',   modele:'Daily',       annee:2019, motorisation:'diesel', type:'Camion léger', capacite:2800, volume:19.6, km:178500, conducteur:'d5', statut:'immobilise', ct:'2026-08-18', assurance:'2026-12-05', revision:'2026-08-10', detention:'propriete', kmMax:null, cout:0, carte:'TOTAL-0015', conso:14.6 },
+  { id:'v6', immat:'EF-678-KL', marque:'Volkswagen', modele:'Transporter', annee:2022, motorisation:'diesel', type:'Fourgonnette', capacite:1200, volume:9.3, km:55600, conducteur:null, statut:'reserve', ct:'2027-01-25', assurance:'2027-03-15', revision:'2026-12-20', detention:'location', kmMax:130000, cout:415, carte:'TOTAL-0016', conso:8.4 },
+];
+
+const MAINTENANCE = [
+  { id:'m1', vehicle:'v3', type:'Révision', statut:'en_cours',  date:'2026-07-25', cout:890, garage:'Garage Central Lyon' },
+  { id:'m2', vehicle:'v1', type:'Contrôle technique', statut:'planifie', date:'2026-11-20', cout:85, garage:'Autosur Bron' },
+  { id:'m3', vehicle:'v2', type:'Vidange', statut:'planifie', date:'2026-08-01', cout:180, garage:'Garage Central Lyon' },
+  { id:'m4', vehicle:'v5', type:'Réparation embrayage', statut:'planifie', date:'2026-07-28', cout:1450, garage:'Garage PL Est' },
+];
+
+const ORDERS = [
+  { id:'o1', num:'CMD-2026-00001', type:'Enlèvement fournisseur', chantier:'Écoles Bron', date:'2026-07-25', priorite:'haute', statut:'a_planifier' },
+  { id:'o2', num:'CMD-2026-00002', type:'Livraison chantier', chantier:'Part-Dieu', date:'2026-07-25', priorite:'urgente', statut:'a_planifier' },
+  { id:'o3', num:'CMD-2026-00003', type:'Dépannage', chantier:'Lyon 6', date:'2026-07-24', priorite:'urgente', statut:'en_cours' },
+  { id:'o4', num:'CMD-2026-00004', type:'Enlèvement fournisseur', chantier:'Saint-Priest', date:'2026-07-26', priorite:'normale', statut:'planifiee' },
+  { id:'o5', num:'CMD-2026-00005', type:'Retour dépôt', chantier:'Écoles Bron', date:'2026-07-23', priorite:'basse', statut:'en_retard' },
+];
+
+const TODAY = new Date('2026-07-24');
+
+/* ---------- Référentiels d'affichage ------------------------------------- */
+const ROLES = {
+  administrateur:      { label:'Administrateur', desc:'Accès complet' },
+  gestionnaire_flotte: { label:'Gestionnaire de flotte', desc:'Véhicules, entretiens, stats' },
+  charge_affaires:     { label:'Chargé d’affaires', desc:'Commandes, tournées, livraisons' },
+  conducteur:          { label:'Conducteur', desc:'Missions, trajets, carburant' },
+  consultation:        { label:'Consultation', desc:'Lecture seule' },
+};
+
+const VSTATUS = {
+  disponible:    { label:'Disponible', cls:'bg-emerald-100 text-emerald-700', dot:'bg-emerald-500' },
+  reserve:       { label:'Réservé', cls:'bg-sky-100 text-sky-700', dot:'bg-sky-500' },
+  en_mission:    { label:'En mission', cls:'bg-amber-100 text-amber-700', dot:'bg-amber-500' },
+  en_entretien:  { label:'En entretien', cls:'bg-orange-100 text-orange-700', dot:'bg-orange-500' },
+  immobilise:    { label:'Immobilisé', cls:'bg-rose-100 text-rose-700', dot:'bg-rose-500' },
+};
+
+const PRIORITE = {
+  urgente:{ label:'Urgente', cls:'bg-rose-100 text-rose-700' },
+  haute:  { label:'Haute', cls:'bg-amber-100 text-amber-700' },
+  normale:{ label:'Normale', cls:'bg-slate-100 text-slate-600' },
+  basse:  { label:'Basse', cls:'bg-slate-100 text-slate-500' },
+};
+
+const OSTATUS = {
+  a_planifier:{ label:'À planifier', cls:'bg-sky-100 text-sky-700' },
+  planifiee:  { label:'Planifiée', cls:'bg-indigo-100 text-indigo-700' },
+  en_cours:   { label:'En cours', cls:'bg-amber-100 text-amber-700' },
+  livree:     { label:'Livrée', cls:'bg-emerald-100 text-emerald-700' },
+  en_retard:  { label:'En retard', cls:'bg-rose-100 text-rose-700' },
+};
+
+const NAV = [
+  { key:'dashboard', label:'Tableau de bord', icon:'📊', ready:true },
+  { key:'map',       label:'Carte', icon:'🗺️', ready:false },
+  { key:'routes',    label:'Tournées', icon:'🧭', ready:false },
+  { key:'orders',    label:'Commandes', icon:'📦', ready:false },
+  { key:'vehicles',  label:'Véhicules', icon:'🚐', ready:true },
+  { key:'drivers',   label:'Conducteurs', icon:'👷', ready:false },
+  { key:'sites',     label:'Chantiers', icon:'🏗️', ready:false },
+  { key:'fuel',      label:'Carburant', icon:'⛽', ready:false },
+  { key:'maintenance',label:'Entretien', icon:'🔧', ready:false },
+  { key:'equipment', label:'Matériel', icon:'🧰', ready:false },
+  { key:'incidents', label:'Incidents', icon:'⚠️', ready:false },
+  { key:'reports',   label:'Rapports', icon:'📈', ready:false },
+  { key:'settings',  label:'Paramètres', icon:'⚙️', ready:false },
+];
+
+/* ---------- Helpers ------------------------------------------------------- */
+const eur = n => (n||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const fdate = s => s ? new Date(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+const daysTo = s => Math.round((new Date(s) - TODAY)/86400000);
+const driverName = id => { const d = DRIVERS.find(x=>x.id===id); return d ? `${d.prenom} ${d.nom}` : '—'; };
+
+const App = () => {
+  const [role, setRole] = useState(null);
+  const [page, setPage] = useState('dashboard');
+  const [detail, setDetail] = useState(null); // véhicule sélectionné
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  if (!role) return <Login onPick={setRole} />;
+
+  const canWrite = role !== 'consultation';
+
+  return (
+    <div className="h-full flex flex-col md:flex-row">
+      {/* Sidebar desktop */}
+      <aside className="hidden md:flex md:flex-col w-64 bg-brand text-slate-200 shrink-0">
+        <Brand />
+        <nav className="flex-1 overflow-y-auto py-2">
+          {NAV.map(n => (
+            <button key={n.key} onClick={()=>{setPage(n.key);setDetail(null);}}
+              className={`w-full flex items-center gap-3 px-5 py-2.5 text-sm text-left hover:bg-brand-500 transition
+                ${page===n.key?'bg-brand-500 border-l-4 border-accent font-medium text-white':'border-l-4 border-transparent'}`}>
+              <span className="text-lg">{n.icon}</span>{n.label}
+              {!n.ready && <span className="ml-auto text-[10px] text-slate-500">bientôt</span>}
+            </button>
+          ))}
+        </nav>
+        <RoleFooter role={role} onChange={()=>setRole(null)} />
+      </aside>
+
+      {/* Colonne principale */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <Header page={page} role={role} onMenu={()=>setMenuOpen(true)} />
+        <main className="flex-1 overflow-y-auto pb-24 md:pb-6">
+          {page==='dashboard' && <Dashboard onOpenVehicle={v=>{setPage('vehicles');setDetail(v);}} setPage={setPage} />}
+          {page==='vehicles'  && <Vehicles detail={detail} setDetail={setDetail} canWrite={canWrite} />}
+          {!['dashboard','vehicles'].includes(page) && <Placeholder page={page} />}
+        </main>
+        {/* Bottom nav mobile */}
+        <BottomNav page={page} setPage={p=>{setPage(p);setDetail(null);}} />
+      </div>
+
+      {/* Menu mobile complet */}
+      {menuOpen && <MobileMenu page={page} setPage={p=>{setPage(p);setDetail(null);setMenuOpen(false);}} role={role} onClose={()=>setMenuOpen(false)} onChangeRole={()=>setRole(null)} />}
+      {/* Actions rapides mobile */}
+      {role==='conducteur' && <QuickActions />}
+    </div>
+  );
+};
+
+/* ---------- Écran de connexion (démo) ------------------------------------ */
+const Login = ({ onPick }) => (
+  <div className="h-full flex items-center justify-center p-6 bg-brand">
+    <div className="w-full max-w-md">
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-accent text-brand text-3xl font-black mb-3">⚡</div>
+        <h1 className="text-2xl font-bold text-white">SCOP CAE Flotte</h1>
+        <p className="text-slate-400 text-sm mt-1">Gestion de flotte — entreprise d'électricité</p>
+      </div>
+      <div className="bg-white rounded-2xl p-5 shadow-xl">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Choisir un rôle (démo)</p>
+        <div className="space-y-2">
+          {Object.entries(ROLES).map(([k,r]) => (
+            <button key={k} onClick={()=>onPick(k)}
+              className="w-full flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-accent hover:bg-amber-50 transition text-left">
+              <div className="w-9 h-9 rounded-lg bg-brand text-white flex items-center justify-center text-sm font-bold">{r.label[0]}</div>
+              <div>
+                <div className="font-medium text-slate-800 text-sm">{r.label}</div>
+                <div className="text-xs text-slate-500">{r.desc}</div>
+              </div>
+              <span className="ml-auto text-slate-300">→</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="text-center text-slate-500 text-xs mt-4">Authentification réelle via Supabase Auth en production</p>
+    </div>
+  </div>
+);
+
+const Brand = () => (
+  <div className="flex items-center gap-3 px-5 py-4 border-b border-brand-500">
+    <div className="w-10 h-10 rounded-xl bg-accent text-brand flex items-center justify-center text-xl font-black">⚡</div>
+    <div><div className="font-bold text-white leading-tight">SCOP CAE</div><div className="text-xs text-slate-400">Flotte</div></div>
+  </div>
+);
+
+const RoleFooter = ({ role, onChange }) => (
+  <div className="p-4 border-t border-brand-500">
+    <div className="text-xs text-slate-400">Connecté en tant que</div>
+    <div className="text-sm text-white font-medium">{ROLES[role].label}</div>
+    <button onClick={onChange} className="mt-2 text-xs text-accent hover:underline">Changer de rôle</button>
+  </div>
+);
+
+const Header = ({ page, role, onMenu }) => {
+  const title = NAV.find(n=>n.key===page)?.label || 'SCOP CAE Flotte';
+  return (
+    <header className="bg-white border-b border-slate-200 px-4 md:px-6 py-3 flex items-center gap-3 sticky top-0 z-20">
+      <button onClick={onMenu} className="md:hidden text-2xl text-slate-600">☰</button>
+      <div className="md:hidden w-8 h-8 rounded-lg bg-accent text-brand flex items-center justify-center font-black">⚡</div>
+      <h1 className="font-bold text-slate-800 text-lg md:text-xl">{title}</h1>
+      <div className="ml-auto flex items-center gap-3">
+        <button className="relative text-xl text-slate-500">🔔<span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white text-[10px] rounded-full flex items-center justify-center">4</span></button>
+        <div className="hidden md:block text-right">
+          <div className="text-sm font-medium text-slate-700">{ROLES[role].label}</div>
+        </div>
+        <div className="w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center text-sm font-bold">{ROLES[role].label[0]}</div>
+      </div>
+    </header>
+  );
+};
+
+/* ---------- Tableau de bord ---------------------------------------------- */
+const Dashboard = ({ onOpenVehicle, setPage }) => {
+  const stats = useMemo(() => {
+    const by = s => VEHICLES.filter(v=>v.statut===s).length;
+    return { dispo:by('disponible'), mission:by('en_mission'), entretien:by('en_entretien'), immob:by('immobilise'), reserve:by('reserve') };
+  }, []);
+  const coutMensuel = VEHICLES.reduce((s,v)=>s+(v.cout||0),0);
+  const consoMoy = (VEHICLES.filter(v=>v.conso>0).reduce((s,v)=>s+v.conso,0)/VEHICLES.filter(v=>v.conso>0).length).toFixed(1);
+  const docsExpirent = VEHICLES.flatMap(v => [
+    {v, type:'Assurance', date:v.assurance}, {v, type:'Contrôle technique', date:v.ct}
+  ]).filter(d => daysTo(d.date) <= 45 && daysTo(d.date) >= -30).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const entretiens = MAINTENANCE.filter(m=>m.statut!=='realise').sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const aPlanifier = ORDERS.filter(o=>o.statut==='a_planifier').length;
+  const enRetard = ORDERS.filter(o=>o.statut==='en_retard').length;
+
+  return (
+    <div className="p-4 md:p-6 space-y-6 max-w-6xl mx-auto">
+      {/* KPI statuts */}
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <Kpi label="Disponibles" value={stats.dispo} tone="emerald" onClick={()=>setPage('vehicles')} />
+        <Kpi label="En mission" value={stats.mission} tone="amber" onClick={()=>setPage('vehicles')} />
+        <Kpi label="En entretien" value={stats.entretien} tone="orange" onClick={()=>setPage('vehicles')} />
+        <Kpi label="Immobilisés" value={stats.immob} tone="rose" onClick={()=>setPage('vehicles')} />
+        <Kpi label="Réservés" value={stats.reserve} tone="sky" onClick={()=>setPage('vehicles')} />
+      </div>
+
+      {/* KPI chiffres clés */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <StatCard icon="🛣️" label="Km aujourd'hui" value="412 km" sub="6 trajets" />
+        <StatCard icon="📅" label="Km ce mois" value="9 840 km" sub="+4% vs mois préc." />
+        <StatCard icon="⛽" label="Conso. moyenne" value={consoMoy+' L/100'} sub="flotte thermique" />
+        <StatCard icon="💶" label="Coût flotte / mois" value={eur(coutMensuel)} sub="détention" />
+      </div>
+
+      {/* Alertes + regroupement */}
+      <div className="grid md:grid-cols-3 gap-4">
+        <AlertTile tone="sky" title="Commandes à planifier" value={aPlanifier} action="Planifier" onClick={()=>setPage('routes')} />
+        <AlertTile tone="rose" title="Commandes en retard" value={enRetard} action="Voir" onClick={()=>setPage('orders')} />
+        <AlertTile tone="emerald" title="Km économisés (regroupement)" value="128 km" sub="ce mois" />
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        {/* Prochains entretiens */}
+        <Panel title="Prochains entretiens" action="Entretien" onAction={()=>setPage('maintenance')}>
+          {entretiens.map(m => {
+            const v = VEHICLES.find(x=>x.id===m.vehicle);
+            const d = daysTo(m.date);
+            return (
+              <Row key={m.id} onClick={()=>onOpenVehicle(v)}>
+                <div>
+                  <div className="font-medium text-slate-800 text-sm">{v.immat} · {m.type}</div>
+                  <div className="text-xs text-slate-500">{m.garage} · {eur(m.cout)}</div>
+                </div>
+                <Badge text={d<0?`Retard ${-d}j`:`Dans ${d}j`} cls={d<=3?'bg-rose-100 text-rose-700':'bg-amber-100 text-amber-700'} />
+              </Row>
+            );
+          })}
+        </Panel>
+
+        {/* Documents bientôt expirés */}
+        <Panel title="Documents bientôt expirés" action="Véhicules" onAction={()=>setPage('vehicles')}>
+          {docsExpirent.slice(0,5).map((d,i) => {
+            const j = daysTo(d.date);
+            return (
+              <Row key={i} onClick={()=>onOpenVehicle(d.v)}>
+                <div>
+                  <div className="font-medium text-slate-800 text-sm">{d.v.immat} · {d.type}</div>
+                  <div className="text-xs text-slate-500">Échéance {fdate(d.date)}</div>
+                </div>
+                <Badge text={j<0?`Expiré`:`${j}j`} cls={j<0?'bg-rose-100 text-rose-700':j<=15?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600'} />
+              </Row>
+            );
+          })}
+        </Panel>
+      </div>
+
+      {/* Anomalies conso */}
+      <Panel title="Alertes de consommation">
+        <Row>
+          <div>
+            <div className="font-medium text-slate-800 text-sm">EF-345-IJ · Iveco Daily</div>
+            <div className="text-xs text-slate-500">14,6 L/100 — supérieur de 22% à la moyenne du modèle</div>
+          </div>
+          <Badge text="Anomalie" cls="bg-rose-100 text-rose-700" />
+        </Row>
+        <Row>
+          <div>
+            <div className="font-medium text-slate-800 text-sm">EF-789-EF · Citroën Jumper</div>
+            <div className="text-xs text-slate-500">11,2 L/100 — à surveiller</div>
+          </div>
+          <Badge text="À surveiller" cls="bg-amber-100 text-amber-700" />
+        </Row>
+      </Panel>
+    </div>
+  );
+};
+
+/* ---------- Composants tableau de bord ----------------------------------- */
+const toneMap = {
+  emerald:'from-emerald-500 to-emerald-600', amber:'from-amber-500 to-amber-600',
+  orange:'from-orange-500 to-orange-600', rose:'from-rose-500 to-rose-600', sky:'from-sky-500 to-sky-600',
+};
+const Kpi = ({ label, value, tone, onClick }) => (
+  <button onClick={onClick} className={`bg-gradient-to-br ${toneMap[tone]} text-white rounded-2xl p-4 text-left shadow-sm hover:shadow-md transition`}>
+    <div className="text-3xl font-black leading-none">{value}</div>
+    <div className="text-xs mt-1 opacity-90">{label}</div>
+  </button>
+);
+const StatCard = ({ icon, label, value, sub }) => (
+  <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+    <div className="text-xl">{icon}</div>
+    <div className="text-lg font-bold text-slate-800 mt-1">{value}</div>
+    <div className="text-xs text-slate-500">{label}</div>
+    {sub && <div className="text-[11px] text-slate-400 mt-0.5">{sub}</div>}
+  </div>
+);
+const AlertTile = ({ tone, title, value, sub, action, onClick }) => (
+  <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-4">
+    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl font-black
+      ${tone==='rose'?'bg-rose-100 text-rose-600':tone==='sky'?'bg-sky-100 text-sky-600':'bg-emerald-100 text-emerald-600'}`}>{value}</div>
+    <div className="min-w-0">
+      <div className="text-sm font-medium text-slate-700">{title}</div>
+      {sub && <div className="text-xs text-slate-400">{sub}</div>}
+      {action && <button onClick={onClick} className="text-xs text-accent-600 font-medium hover:underline">{action} →</button>}
+    </div>
+  </div>
+);
+const Panel = ({ title, action, onAction, children }) => (
+  <div className="bg-white rounded-2xl shadow-sm border border-slate-100">
+    <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+      <h3 className="font-semibold text-slate-800 text-sm">{title}</h3>
+      {action && <button onClick={onAction} className="text-xs text-accent-600 font-medium hover:underline">{action} →</button>}
+    </div>
+    <div className="divide-y divide-slate-50">{children}</div>
+  </div>
+);
+const Row = ({ children, onClick }) => (
+  <div onClick={onClick} className={`flex items-center justify-between px-4 py-3 ${onClick?'cursor-pointer hover:bg-slate-50':''}`}>{children}</div>
+);
+const Badge = ({ text, cls }) => <span className={`text-xs font-medium px-2 py-1 rounded-full whitespace-nowrap ${cls}`}>{text}</span>;
+
+/* ---------- Module Véhicules --------------------------------------------- */
+const Vehicles = ({ detail, setDetail, canWrite }) => {
+  const [q, setQ] = useState('');
+  const [filter, setFilter] = useState('tous');
+  if (detail) return <VehicleDetail v={detail} onBack={()=>setDetail(null)} canWrite={canWrite} />;
+
+  const list = VEHICLES.filter(v => {
+    const okF = filter==='tous' || v.statut===filter;
+    const okQ = !q || `${v.immat} ${v.marque} ${v.modele}`.toLowerCase().includes(q.toLowerCase());
+    return okF && okQ;
+  });
+
+  return (
+    <div className="p-4 md:p-6 space-y-4 max-w-6xl mx-auto">
+      <div className="flex flex-col sm:flex-row gap-3">
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Rechercher immat., marque, modèle…"
+          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40" />
+        {canWrite && <button className="px-4 py-2.5 rounded-xl bg-brand text-white text-sm font-medium hover:bg-brand-600">+ Nouveau véhicule</button>}
+      </div>
+
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {['tous',...Object.keys(VSTATUS)].map(k => (
+          <button key={k} onClick={()=>setFilter(k)}
+            className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition
+              ${filter===k?'bg-brand text-white border-brand':'bg-white text-slate-600 border-slate-200 hover:border-slate-300'}`}>
+            {k==='tous'?'Tous':VSTATUS[k].label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {list.map(v => <VehicleCard key={v.id} v={v} onClick={()=>setDetail(v)} />)}
+        {list.length===0 && <div className="col-span-full text-center text-slate-400 py-12 text-sm">Aucun véhicule ne correspond.</div>}
+      </div>
+    </div>
+  );
+};
+
+const VehicleCard = ({ v, onClick }) => {
+  const st = VSTATUS[v.statut];
+  const ctJ = daysTo(v.ct), assJ = daysTo(v.assurance);
+  return (
+    <button onClick={onClick} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 text-left hover:shadow-md hover:border-slate-200 transition">
+      <div className="flex items-start justify-between">
+        <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl">🚐</div>
+        <span className={`text-xs font-medium px-2 py-1 rounded-full ${st.cls}`}><span className={`inline-block w-1.5 h-1.5 rounded-full mr-1 ${st.dot}`}></span>{st.label}</span>
+      </div>
+      <div className="mt-3">
+        <div className="font-bold text-slate-800">{v.immat}</div>
+        <div className="text-sm text-slate-500">{v.marque} {v.modele} · {v.annee}</div>
+      </div>
+      <div className="flex items-center justify-between mt-3 text-xs text-slate-500">
+        <span>{v.km.toLocaleString('fr-FR')} km</span>
+        <span>{driverName(v.conducteur)}</span>
+      </div>
+      {(ctJ<=45 || assJ<=45) && (
+        <div className="mt-2 flex gap-1 flex-wrap">
+          {ctJ<=45 && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">CT {ctJ<0?'expiré':ctJ+'j'}</span>}
+          {assJ<=45 && <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">Assur. {assJ<0?'expirée':assJ+'j'}</span>}
+        </div>
+      )}
+    </button>
+  );
+};
+
+const VehicleDetail = ({ v, onBack, canWrite }) => {
+  const st = VSTATUS[v.statut];
+  const maint = MAINTENANCE.filter(m=>m.vehicle===v.id);
+  const F = ({ label, value }) => (
+    <div className="py-2.5 flex justify-between gap-4 border-b border-slate-50">
+      <span className="text-sm text-slate-500">{label}</span>
+      <span className="text-sm font-medium text-slate-800 text-right">{value}</span>
+    </div>
+  );
+  const detent = { propriete:'Propriété', credit_bail:'Crédit-bail', location:'Location' }[v.detention];
+  return (
+    <div className="p-4 md:p-6 max-w-4xl mx-auto space-y-4">
+      <button onClick={onBack} className="text-sm text-slate-500 hover:text-slate-700">← Retour à la liste</button>
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div className="bg-brand text-white p-5 flex items-center gap-4">
+          <div className="w-16 h-16 rounded-2xl bg-brand-500 flex items-center justify-center text-3xl">🚐</div>
+          <div className="flex-1">
+            <div className="text-xl font-bold">{v.immat}</div>
+            <div className="text-slate-300 text-sm">{v.marque} {v.modele} · {v.annee}</div>
+          </div>
+          <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${st.cls}`}>{st.label}</span>
+        </div>
+        <div className="grid md:grid-cols-2 gap-x-8 px-5 py-3">
+          <div>
+            <SectionTitle>Caractéristiques</SectionTitle>
+            <F label="Type" value={v.type} />
+            <F label="Motorisation" value={v.motorisation} />
+            <F label="Capacité de chargement" value={v.capacite+' kg'} />
+            <F label="Volume utile" value={v.volume+' m³'} />
+            <F label="Kilométrage actuel" value={v.km.toLocaleString('fr-FR')+' km'} />
+            <F label="Conducteur habituel" value={driverName(v.conducteur)} />
+            <F label="Carte carburant" value={v.carte} />
+            <F label="Conso. moyenne" value={v.conso>0?v.conso+' L/100':'— (électrique)'} />
+          </div>
+          <div>
+            <SectionTitle>Administratif & détention</SectionTitle>
+            <F label="Contrôle technique" value={<Echeance date={v.ct} />} />
+            <F label="Assurance" value={<Echeance date={v.assurance} />} />
+            <F label="Prochaine révision" value={<Echeance date={v.revision} />} />
+            <F label="Type de détention" value={detent} />
+            <F label="Km max. contrat" value={v.kmMax?v.kmMax.toLocaleString('fr-FR')+' km':'—'} />
+            <F label="Coût mensuel" value={v.cout?eur(v.cout):'—'} />
+          </div>
+        </div>
+        {canWrite && (
+          <div className="flex flex-wrap gap-2 px-5 py-4 border-t border-slate-100 bg-slate-50">
+            <button className="px-3 py-2 rounded-lg bg-brand text-white text-sm">Modifier la fiche</button>
+            <button className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm">Changer le statut</button>
+            <button className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm">Ajouter un document</button>
+            <button className="px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm">Planifier un entretien</button>
+          </div>
+        )}
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+        <SectionTitle>Entretiens</SectionTitle>
+        {maint.length? maint.map(m => (
+          <div key={m.id} className="flex items-center justify-between py-2.5 border-b border-slate-50">
+            <div><div className="text-sm font-medium text-slate-800">{m.type}</div><div className="text-xs text-slate-500">{m.garage} · {eur(m.cout)}</div></div>
+            <div className="text-right"><div className="text-xs text-slate-500">{fdate(m.date)}</div><Badge text={m.statut==='en_cours'?'En cours':'Planifié'} cls={m.statut==='en_cours'?'bg-orange-100 text-orange-700':'bg-slate-100 text-slate-600'} /></div>
+          </div>
+        )) : <p className="text-sm text-slate-400 py-2">Aucun entretien enregistré.</p>}
+      </div>
+    </div>
+  );
+};
+
+const SectionTitle = ({ children }) => <div className="text-xs font-semibold text-slate-400 uppercase tracking-wide pt-3 pb-1">{children}</div>;
+const Echeance = ({ date }) => {
+  const j = daysTo(date);
+  const cls = j<0?'text-rose-600':j<=45?'text-amber-600':'text-slate-800';
+  return <span className={cls}>{fdate(date)}{j<0?' (expiré)':j<=45?` (${j}j)`:''}</span>;
+};
+
+/* ---------- Modules à venir ---------------------------------------------- */
+const Placeholder = ({ page }) => {
+  const n = NAV.find(x=>x.key===page);
+  const desc = {
+    map:"Carte des véhicules actifs, dernière position, statut, conducteur, destination et ETA. Architecture prête pour Google Maps / Mapbox et boîtiers GPS.",
+    routes:"Planification et optimisation des tournées : sélection des commandes, proposition de véhicule/conducteur, ordre optimal des arrêts, glisser-déposer et recalcul. Optimisation simulée sans clé API.",
+    orders:"Création de commandes/missions (enlèvement fournisseur, livraison chantier, retour dépôt, dépannage) avec priorités, poids/volume et suivi de statut.",
+    drivers:"Fiches conducteurs : coordonnées, équipe, permis, véhicule habituel et disponibilité.",
+    sites:"Chantiers & affaires : client, adresse, chargé d'affaires, horaires d'accès et contraintes de livraison.",
+    fuel:"Saisie des pleins avec calcul automatique de la consommation L/100, coût/km et détection d'anomalies.",
+    maintenance:"Planification des révisions, vidanges, pneus, freins, CT et réparations avec alertes date/kilométrage.",
+    equipment:"Matériel embarqué par véhicule : inventaire, QR code, état, historique des transferts.",
+    incidents:"Déclaration d'incidents : type, photos, tiers, niveau d'immobilisation, coûts estimé/réel.",
+    reports:"Rapports et exports CSV/Excel : véhicules, trajets, dépenses, consommations, commandes, statistiques.",
+    settings:"Paramètres : utilisateurs, rôles, clés API cartographie, politique de conservation GPS, journal d'audit.",
+  }[page] || "Module en cours de construction.";
+  return (
+    <div className="p-6 max-w-2xl mx-auto">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center">
+        <div className="text-5xl mb-3">{n?.icon}</div>
+        <h2 className="text-xl font-bold text-slate-800">{n?.label}</h2>
+        <span className="inline-block mt-2 text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-700 font-medium">Prochaine itération</span>
+        <p className="text-slate-500 text-sm mt-4 leading-relaxed">{desc}</p>
+        <p className="text-slate-400 text-xs mt-4">Les tables et la structure de données de ce module existent déjà dans le schéma Supabase.</p>
+      </div>
+    </div>
+  );
+};
+
+/* ---------- Navigation mobile -------------------------------------------- */
+const BottomNav = ({ page, setPage }) => {
+  const items = NAV.filter(n=>['dashboard','vehicles','routes','orders','map'].includes(n.key));
+  return (
+    <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex safe-bottom z-20">
+      {items.map(n => (
+        <button key={n.key} onClick={()=>setPage(n.key)}
+          className={`flex-1 flex flex-col items-center py-2 text-[11px] ${page===n.key?'text-accent-600':'text-slate-500'}`}>
+          <span className="text-xl">{n.icon}</span>{n.label.split(' ')[0]}
+        </button>
+      ))}
+    </nav>
+  );
+};
+
+const MobileMenu = ({ page, setPage, role, onClose, onChangeRole }) => (
+  <div className="md:hidden fixed inset-0 z-40" onClick={onClose}>
+    <div className="absolute inset-0 bg-black/40"></div>
+    <div className="absolute left-0 top-0 bottom-0 w-72 bg-brand text-slate-200 flex flex-col" onClick={e=>e.stopPropagation()}>
+      <Brand />
+      <nav className="flex-1 overflow-y-auto py-2">
+        {NAV.map(n => (
+          <button key={n.key} onClick={()=>setPage(n.key)}
+            className={`w-full flex items-center gap-3 px-5 py-2.5 text-sm text-left hover:bg-brand-500 ${page===n.key?'bg-brand-500 border-l-4 border-accent text-white':'border-l-4 border-transparent'}`}>
+            <span className="text-lg">{n.icon}</span>{n.label}
+            {!n.ready && <span className="ml-auto text-[10px] text-slate-500">bientôt</span>}
+          </button>
+        ))}
+      </nav>
+      <RoleFooter role={role} onChange={onChangeRole} />
+    </div>
+  </div>
+);
+
+/* ---------- Actions rapides conducteur (mobile) -------------------------- */
+const QuickActions = () => {
+  const [open, setOpen] = useState(false);
+  const actions = [
+    ['▶️','Démarrer une mission'], ['⏹️','Terminer une mission'], ['⛽','Saisir un plein'],
+    ['📸','Photographier le compteur'], ['⚠️','Signaler un incident'], ['🗺️','Consulter l’itinéraire'], ['📞','Appeler le chantier'],
+  ];
+  return (
+    <div className="md:hidden fixed right-4 bottom-20 z-30 flex flex-col items-end gap-2 safe-bottom">
+      {open && actions.map(([i,l]) => (
+        <button key={l} className="flex items-center gap-2 bg-white shadow-lg rounded-full pl-3 pr-4 py-2 text-sm text-slate-700 border border-slate-100">
+          <span>{i}</span>{l}
+        </button>
+      ))}
+      <button onClick={()=>setOpen(o=>!o)} className="w-14 h-14 rounded-full bg-accent text-brand text-2xl font-black shadow-xl">{open?'✕':'⚡'}</button>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+// Enregistrement du service worker (PWA installable). Nécessite http(s) ou localhost.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

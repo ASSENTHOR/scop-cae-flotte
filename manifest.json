@@ -1,0 +1,21 @@
+{
+  "name": "SCOP CAE Flotte",
+  "short_name": "CAE Flotte",
+  "description": "Gestion de flotte automobile — entreprise d'électricité",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Démarrer une mission", "url": "./index.html?action=start" },
+    { "name": "Saisir un plein", "url": "./index.html?action=fuel" },
+    { "name": "Signaler un incident", "url": "./index.html?action=incident" }
+  ]
+}
